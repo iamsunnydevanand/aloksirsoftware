@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#0B3B78" />
   <title>Helping Human Infratech Pvt. Ltd. — Lead Portal</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -237,6 +240,9 @@
     }
 
     /* Custom subtle scrollbar for tables */
+    .custom-scroll {
+      -webkit-overflow-scrolling: touch;
+    }
     .custom-scroll::-webkit-scrollbar {
       height: 8px;
       width: 8px;
@@ -251,6 +257,32 @@
     }
     .custom-scroll::-webkit-scrollbar-thumb:hover {
       background: #94a3b8;
+    }
+
+    /* Mobile, iPhone & Android Friendly Improvements */
+    button, a, input {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    @media (max-width: 640px) {
+      /* Prevent iPhone Safari auto-zoom on input focus */
+      input[type="text"],
+      input[type="tel"],
+      input[type="password"],
+      input[type="date"] {
+        font-size: 16px !important;
+      }
+      /* Disable hover lift jitter on touch screens */
+      .premium-card:hover,
+      .kpi-card:hover {
+        transform: none;
+      }
+      .ambient-orb {
+        opacity: 0.25;
+      }
+      body {
+        padding-bottom: env(safe-area-inset-bottom);
+      }
     }
   </style>
 </head>
