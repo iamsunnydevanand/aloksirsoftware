@@ -189,6 +189,62 @@
       -webkit-backdrop-filter: blur(18px);
     }
 
+    /* Unique rotating luxury sheen on Executive Welcome Banner */
+    .hero-luxury {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(125deg, #072A57, #0B3B78, #0E7474, #007F3F, #0B3B78);
+      background-size: 300% 300%;
+      animation: heroGradientWave 12s ease infinite;
+    }
+    .hero-luxury::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, transparent 55%);
+      animation: heroOrbSweep 9s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes heroGradientWave {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes heroOrbSweep {
+      0% { transform: translate(-18%, -12%) scale(0.9); }
+      100% { transform: translate(18%, 16%) scale(1.15); }
+    }
+
+    /* Smooth KPI card lift + subtle top glow line */
+    .kpi-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .kpi-card::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, #0B3B78, #0E7474, #10b981);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .kpi-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 35px -15px rgba(15, 23, 42, 0.16);
+    }
+    .kpi-card:hover::after {
+      transform: scaleX(1);
+    }
+
     /* Custom subtle scrollbar for tables */
     .custom-scroll::-webkit-scrollbar {
       height: 8px;
@@ -385,6 +441,74 @@
 
       <!-- VIEW A: MAIN DASHBOARD (Follow-Ups + FLAT / PLOT) -->
       <section id="dashboardView" class="space-y-8 fade-in">
+        <!-- Executive Welcome Banner -->
+        <div class="hero-luxury max-w-5xl mx-auto rounded-3xl p-6 sm:p-8 text-white shadow-2xl shadow-teal-950/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4 stagger-1">
+          <div class="relative z-10">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold uppercase tracking-wider backdrop-blur-sm border border-white/20">
+              <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+              Senior Associate Manager Panel
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-black tracking-tight mt-2.5">Welcome back, Admin</h1>
+            <p class="text-xs sm:text-sm text-white/85 mt-1">Manage all Flat & Plot leads, track follow-ups, and close deals faster.</p>
+          </div>
+          <div class="relative z-10 hidden sm:flex items-center justify-center w-14 h-14 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md">
+            <svg class="w-7 h-7 text-emerald-200 animate-pulse" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- 4 Live KPI Stat Cards -->
+        <div class="max-w-5xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-4 stagger-1">
+          <div class="kpi-card bg-white/95 backdrop-blur-sm rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs flex items-center justify-between">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Leads</p>
+              <p id="kpiTotalLeads" class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">0</p>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="kpi-card bg-white/95 backdrop-blur-sm rounded-2xl p-4 sm:p-5 border border-blue-100 shadow-xs flex items-center justify-between">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-blue-500">Flat Leads</p>
+              <p id="kpiFlatLeads" class="text-2xl sm:text-3xl font-black text-blue-700 mt-1">0</p>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="kpi-card bg-white/95 backdrop-blur-sm rounded-2xl p-4 sm:p-5 border border-emerald-100 shadow-xs flex items-center justify-between">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-500">Plot Leads</p>
+              <p id="kpiPlotLeads" class="text-2xl sm:text-3xl font-black text-emerald-700 mt-1">0</p>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="kpi-card bg-white/95 backdrop-blur-sm rounded-2xl p-4 sm:p-5 border border-amber-100 shadow-xs flex items-center justify-between">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-amber-500">Today's Calls</p>
+              <p id="kpiTodayCalls" class="text-2xl sm:text-3xl font-black text-amber-600 mt-1">0</p>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
         <!-- Follow-Up Reminders Dashboard Panel -->
         <div class="max-w-5xl mx-auto bg-white/95 backdrop-blur-sm rounded-3xl border border-slate-200/80 shadow-lg shadow-slate-900/5 overflow-hidden stagger-1">
           <div class="px-5 sm:px-6 py-4 animated-gradient-bar text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -758,14 +882,8 @@
       </section>
     </main>
   </div>
-
-  <!-- Firebase + App Logic -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import {
-      getDatabase, ref, onValue, push, set, update, remove
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
-
+  <!-- Local Storage App Logic (Firebase Removed) -->
+  <script>
     // Categories Configuration
     const CATEGORIES = {
       flat_1bhk: { label: '1 BHK', group: 'FLAT', badgeColor: 'bg-blue-50 text-blue-700 border-blue-200' },
@@ -776,23 +894,7 @@
       plot_ready_to_move: { label: 'Ready to Move Plot', group: 'PLOT', badgeColor: 'bg-emerald-50 text-emerald-700 border-emerald-200' }
     };
 
-    // App State
-    let rtdb = null;
-    let isFirebaseLive = false;
-    const appId = 'helping-human-portal';
-
-    // Connected to your Firebase Realtime Database
-    const RTDB_CONFIG = {
-      databaseURL: "https://sunnydevanand-fe5ed-default-rtdb.asia-southeast1.firebasedatabase.app/"
-    };
-
-    // App State
-    let rtdb = null;
-    let isFirebaseLive = false;
-    // 👇 Multi-site linking ke liye:
-    // Same database chahiye to sabhi sites me same appId rakhein.
-    // Alag-alag data chahiye to har site me unique appId daalein (e.g. 'branch-patna', 'branch-delhi').
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'helping-human-portal';
+    const STORAGE_KEY = 'helping_human_leads_v1';
 
     // In-memory store keyed by category
     const store = {
@@ -803,6 +905,28 @@
       plot_investment: [],
       plot_ready_to_move: []
     };
+
+    function loadFromLocalStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          Object.keys(store).forEach((cat) => {
+            store[cat] = Array.isArray(parsed[cat]) ? parsed[cat] : [];
+          });
+        }
+      } catch (err) {
+        console.warn('Could not load localStorage:', err);
+      }
+    }
+
+    function saveToLocalStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      } catch (err) {
+        console.warn('Could not save localStorage:', err);
+      }
+    }
 
     let currentCategory = null;
     let editingId = null;
@@ -852,52 +976,10 @@
       window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
     }
 
-    function setSyncStatus(mode) {
-      if (mode === 'live') {
-        syncBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-xs';
-        syncDot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
-        syncText.textContent = 'Live Sync • Connected';
-      } else {
-        syncBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 border border-slate-200';
-        syncDot.className = 'w-2 h-2 rounded-full bg-slate-400';
-        syncText.textContent = 'Local Mode';
-      }
-    }
-
-    // Initialize Firebase Realtime Database safely
-    async function initFirebase() {
-      try {
-        const app = initializeApp(RTDB_CONFIG);
-        rtdb = getDatabase(app);
-        isFirebaseLive = true;
-        setSyncStatus('live');
-        attachRealtimeListeners();
-      } catch (err) {
-        console.warn('Firebase RTDB unavailable, using local mode:', err);
-        setSyncStatus('local');
-      }
-    }
-
-    // Real-time listeners for all 6 categories
-    function attachRealtimeListeners() {
-      if (!rtdb) return;
-      Object.keys(CATEGORIES).forEach((cat) => {
-        const catRef = ref(rtdb, `${appId}/leads_${cat}`);
-        onValue(
-          catRef,
-          (snapshot) => {
-            const val = snapshot.val() || {};
-            store[cat] = Object.entries(val).map(([id, data]) => ({ id, ...data }));
-            updateAllCounts();
-            renderFollowUps();
-            if (currentCategory === cat) renderLeadsTable();
-          },
-          (error) => {
-            console.error(`RTDB error for ${cat}:`, error);
-            setSyncStatus('local');
-          }
-        );
-      });
+    function setSyncStatus() {
+      syncBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-xs';
+      syncDot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+      syncText.textContent = 'Local Storage • Saved';
     }
 
     // View Navigation
@@ -933,6 +1015,14 @@
       document.getElementById('flatTotalBadge').textContent = `${flatTotal} Leads`;
       document.getElementById('plotTotalBadge').textContent = `${plotTotal} Leads`;
 
+      const totalAll = flatTotal + plotTotal;
+      const kpiTotal = document.getElementById('kpiTotalLeads');
+      if (kpiTotal) kpiTotal.textContent = totalAll;
+      const kpiFlat = document.getElementById('kpiFlatLeads');
+      if (kpiFlat) kpiFlat.textContent = flatTotal;
+      const kpiPlot = document.getElementById('kpiPlotLeads');
+      if (kpiPlot) kpiPlot.textContent = plotTotal;
+
       document.getElementById('badge_flat_1bhk').textContent = store.flat_1bhk.length;
       document.getElementById('badge_flat_2bhk').textContent = store.flat_2bhk.length;
       document.getElementById('badge_flat_3bhk').textContent = store.flat_3bhk.length;
@@ -956,6 +1046,8 @@
 
       document.getElementById('todayFollowCount').textContent = todayList.length;
       document.getElementById('tomorrowFollowCount').textContent = tomorrowList.length;
+      const kpiTodayCalls = document.getElementById('kpiTodayCalls');
+      if (kpiTodayCalls) kpiTodayCalls.textContent = todayList.length;
 
       const btnToday = document.getElementById('btnFollowToday');
       const btnTomorrow = document.getElementById('btnFollowTomorrow');
@@ -1135,28 +1227,21 @@
       };
 
       try {
-        if (isFirebaseLive && rtdb) {
-          if (editingId) {
-            await update(ref(rtdb, `${appId}/leads_${currentCategory}/${editingId}`), payload);
-            showToast('Entry updated live');
-          } else {
-            const newRef = push(ref(rtdb, `${appId}/leads_${currentCategory}`));
-            await set(newRef, payload);
-            showToast('Entry saved live');
-          }
+        if (editingId) {
+          const idx = store[currentCategory].findIndex((x) => x.id === editingId);
+          if (idx > -1) store[currentCategory][idx] = { id: editingId, ...payload };
+          showToast('Entry updated');
         } else {
-          if (editingId) {
-            const idx = store[currentCategory].findIndex((x) => x.id === editingId);
-            if (idx > -1) store[currentCategory][idx] = { id: editingId, ...payload };
-            showToast('Entry updated');
-          } else {
-            store[currentCategory].unshift({ id: crypto.randomUUID(), ...payload });
-            showToast('Entry saved');
-          }
-          updateAllCounts();
-          renderFollowUps();
-          renderLeadsTable();
+          const newId = (typeof crypto !== 'undefined' && crypto.randomUUID)
+            ? crypto.randomUUID()
+            : 'lead_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+          store[currentCategory].unshift({ id: newId, ...payload });
+          showToast('Entry saved');
         }
+        saveToLocalStorage();
+        updateAllCounts();
+        renderFollowUps();
+        renderLeadsTable();
         resetForm();
       } catch (err) {
         console.error(err);
@@ -1170,23 +1255,19 @@
       document.getElementById('deleteModal').classList.add('hidden');
     });
 
-    document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
+    document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
       if (!pendingDelete) return;
       const { category, id } = pendingDelete;
       document.getElementById('deleteModal').classList.add('hidden');
       pendingDelete = null;
 
       try {
-        if (isFirebaseLive && rtdb) {
-          await remove(ref(rtdb, `${appId}/leads_${category}/${id}`));
-          showToast('Entry deleted live');
-        } else {
-          store[category] = store[category].filter((x) => x.id !== id);
-          updateAllCounts();
-          renderFollowUps();
-          renderLeadsTable();
-          showToast('Entry deleted');
-        }
+        store[category] = store[category].filter((x) => x.id !== id);
+        saveToLocalStorage();
+        updateAllCounts();
+        renderFollowUps();
+        renderLeadsTable();
+        showToast('Entry deleted');
       } catch (err) {
         console.error(err);
         showToast('Delete failed', true);
@@ -1293,8 +1374,9 @@
     document.getElementById('searchInput').addEventListener('input', renderLeadsTable);
 
     // Boot
+    loadFromLocalStorage();
+    setSyncStatus();
     checkAuth();
-    initFirebase();
   </script>
 </body>
 </html>
