@@ -365,7 +365,7 @@
               type="password"
               id="loginPassword"
               required
-              placeholder="Enter your password (default: 1234)"
+              placeholder="Enter your password"
               class="w-full px-4 py-3 pr-11 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-teal-600 focus:ring-4 focus:ring-teal-500/10 outline-none text-sm font-medium transition"
             />
             <button type="button" id="togglePwdBtn" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1">
@@ -378,7 +378,7 @@
         </div>
 
         <p id="loginError" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2.5">
-          Invalid Username or Password. Try: admin / 1234
+          Invalid Username or Password. Please try again.
         </p>
 
         <button
@@ -388,8 +388,8 @@
           Login to Senior Associate Manager Panel
         </button>
 
-        <p class="text-center text-xs text-slate-400">
-          Default Login: <span class="font-semibold text-slate-600">admin</span> / <span class="font-semibold text-slate-600">1234</span>
+        <p class="text-center text-[11px] font-medium text-slate-400">
+          Authorized Personnel Only &bull; Helping Human Infratech Pvt. Ltd.
         </p>
       </form>
     </div>
@@ -882,8 +882,29 @@
       </section>
     </main>
   </div>
-  <!-- Local Storage App Logic (Firebase Removed) -->
-  <script>
+  <!-- Firebase Realtime Database + Local Backup App Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, set, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    // Your Firebase Realtime Database Config
+    const firebaseConfig = {
+      databaseURL: "https://sunnydevanand-fe5ed-default-rtdb.asia-southeast1.firebasedatabase.app/"
+    };
+
+    // Change appId if you want separate data for different branches on the same Firebase
+    const FIREBASE_APP_ID = "helping-human-portal";
+
+    // Initialize Firebase safely
+    let rtdb = null;
+    let isFirebaseConnected = false;
+    try {
+      const app = initializeApp(firebaseConfig);
+      rtdb = getDatabase(app);
+    } catch (err) {
+      console.warn("Firebase init failed, using localStorage fallback:", err);
+    }
+
     // Categories Configuration
     const CATEGORIES = {
       flat_1bhk: { label: '1 BHK', group: 'FLAT', badgeColor: 'bg-blue-50 text-blue-700 border-blue-200' },
@@ -976,10 +997,16 @@
       window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
     }
 
-    function setSyncStatus() {
-      syncBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-xs';
-      syncDot.className = 'w-2 h-2 rounded-full bg-emerald-500';
-      syncText.textContent = 'Local Storage • Saved';
+    function setSyncStatus(mode = 'local') {
+      if (mode === 'live') {
+        syncBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-xs';
+        syncDot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+        syncText.textContent = 'Live Sync • Connected';
+      } else {
+        syncBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200 shadow-xs';
+        syncDot.className = 'w-2 h-2 rounded-full bg-amber-500';
+        syncText.textContent = 'Offline • Local Backup';
+      }
     }
 
     // View Navigation
@@ -1075,34 +1102,75 @@
       emptyEl.classList.add('hidden');
 
       activeList.forEach((item) => {
-        const meta = CATEGORIES[item._cat];
+        const catMeta = CATEGORIES[item._cat];
         const tr = document.createElement('tr');
-        tr.className = 'hover:bg-slate-50/80 transition';
+        tr.className = 'hover:bg-slate-50/90 transition';
         tr.innerHTML = `
           <td class="px-5 py-3.5 whitespace-nowrap">
-            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border ${meta.badgeColor}">${escapeHtml(meta.label)}</span>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border ${catMeta.badgeColor}">${escapeHtml(catMeta.label)}</span>
           </td>
-          <td class="px-4 py-3.5 font-semibold text-slate-900 whitespace-nowrap">${escapeHtml(item.name || '-')}</td>
+          <td class="px-4 py-3.5 font-bold text-slate-900 whitespace-nowrap">${escapeHtml(item.name || '-')}</td>
           <td class="px-4 py-3.5 whitespace-nowrap">
-            <a href="tel:${escapeHtml(item.mobile || '')}" class="font-semibold text-blue-600 hover:underline">${escapeHtml(item.mobile || '-')}</a>
+            <a href="tel:${escapeHtml(item.mobile || '')}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white text-xs font-bold transition">
+              ${escapeHtml(item.mobile || '-')}
+            </a>
           </td>
-          <td class="px-4 py-3.5 text-slate-600 whitespace-nowrap">${escapeHtml(item.budget || '-')}</td>
-          <td class="px-4 py-3.5 text-slate-600 max-w-xs truncate">${escapeHtml(item.remark || '-')}</td>
+          <td class="px-4 py-3.5 font-semibold text-emerald-700 whitespace-nowrap">${escapeHtml(item.budget || '-')}</td>
+          <td class="px-4 py-3.5 text-slate-600 max-w-[200px] truncate">${escapeHtml(item.remark || '-')}</td>
           <td class="px-5 py-3.5 text-right whitespace-nowrap">
-            <button data-cat="${item._cat}" data-id="${item.id}" class="jump-edit-btn px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-emerald-600 text-white text-xs font-bold transition">
-              Edit / View
+            <button data-jump-cat="${item._cat}" data-jump-id="${item.id}" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-emerald-600 text-white text-xs font-bold transition">
+              View / Edit
             </button>
           </td>
         `;
         tbody.appendChild(tr);
       });
 
-      tbody.querySelectorAll('.jump-edit-btn').forEach((btn) => {
+      tbody.querySelectorAll('[data-jump-cat]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const cat = btn.getAttribute('data-cat');
-          const id = btn.getAttribute('data-id');
+          const cat = btn.getAttribute('data-jump-cat');
+          const id = btn.getAttribute('data-jump-id');
           openCategory(cat);
           startEdit(cat, id);
+        });
+      });
+    }
+
+    // Listen to Firebase Realtime Database updates
+    function attachFirebaseListeners() {
+      if (!rtdb) {
+        setSyncStatus('local');
+        return;
+      }
+
+      // Monitor real-time connection state
+      const connectedRef = ref(rtdb, '.info/connected');
+      onValue(connectedRef, (snap) => {
+        isFirebaseConnected = snap.val() === true;
+        setSyncStatus(isFirebaseConnected ? 'live' : 'local');
+      }, () => {
+        isFirebaseConnected = false;
+        setSyncStatus('local');
+      });
+
+      // Subscribe to all 6 categories
+      Object.keys(CATEGORIES).forEach((cat) => {
+        const catRef = ref(rtdb, `${FIREBASE_APP_ID}/${cat}`);
+        onValue(catRef, (snapshot) => {
+          const data = snapshot.val();
+          if (data && typeof data === 'object') {
+            store[cat] = Object.entries(data)
+              .map(([id, val]) => ({ id, ...val }))
+              .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+          } else {
+            store[cat] = [];
+          }
+          saveToLocalStorage();
+          updateAllCounts();
+          renderFollowUps();
+          if (currentCategory === cat) renderLeadsTable();
+        }, (err) => {
+          console.warn(`Firebase read error for ${cat}:`, err);
         });
       });
     }
@@ -1230,13 +1298,19 @@
         if (editingId) {
           const idx = store[currentCategory].findIndex((x) => x.id === editingId);
           if (idx > -1) store[currentCategory][idx] = { id: editingId, ...payload };
-          showToast('Entry updated');
+          if (rtdb) {
+            await set(ref(rtdb, `${FIREBASE_APP_ID}/${currentCategory}/${editingId}`), payload);
+          }
+          showToast('Entry updated & synced live');
         } else {
           const newId = (typeof crypto !== 'undefined' && crypto.randomUUID)
             ? crypto.randomUUID()
             : 'lead_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
           store[currentCategory].unshift({ id: newId, ...payload });
-          showToast('Entry saved');
+          if (rtdb) {
+            await set(ref(rtdb, `${FIREBASE_APP_ID}/${currentCategory}/${newId}`), payload);
+          }
+          showToast('Entry saved & synced live');
         }
         saveToLocalStorage();
         updateAllCounts();
@@ -1245,7 +1319,7 @@
         resetForm();
       } catch (err) {
         console.error(err);
-        showToast('Failed to save entry', true);
+        showToast('Saved locally (sync failed)', true);
       }
     });
 
@@ -1255,7 +1329,7 @@
       document.getElementById('deleteModal').classList.add('hidden');
     });
 
-    document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
+    document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
       if (!pendingDelete) return;
       const { category, id } = pendingDelete;
       document.getElementById('deleteModal').classList.add('hidden');
@@ -1263,6 +1337,9 @@
 
       try {
         store[category] = store[category].filter((x) => x.id !== id);
+        if (rtdb) {
+          await remove(ref(rtdb, `${FIREBASE_APP_ID}/${category}/${id}`));
+        }
         saveToLocalStorage();
         updateAllCounts();
         renderFollowUps();
@@ -1375,7 +1452,8 @@
 
     // Boot
     loadFromLocalStorage();
-    setSyncStatus();
+    setSyncStatus('local');
+    attachFirebaseListeners();
     checkAuth();
   </script>
 </body>
