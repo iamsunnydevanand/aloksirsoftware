@@ -14,54 +14,127 @@
     body {
       font-family: 'Inter', sans-serif;
       background:
-        radial-gradient(circle at 10% 10%, rgba(16, 185, 129, 0.08) 0%, transparent 40%),
-        radial-gradient(circle at 90% 15%, rgba(59, 130, 246, 0.08) 0%, transparent 42%),
-        radial-gradient(circle at 50% 100%, rgba(14, 116, 116, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 12% 12%, rgba(16, 185, 129, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 88% 18%, rgba(59, 130, 246, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 50% 95%, rgba(14, 116, 116, 0.12) 0%, transparent 48%),
         #f8fafc;
+      background-size: 160% 160%;
+      animation: auroraShift 14s ease-in-out infinite alternate;
+      overflow-x: hidden;
     }
 
-    /* Smooth view transitions */
+    @keyframes auroraShift {
+      0% { background-position: 0% 0%; }
+      50% { background-position: 100% 40%; }
+      100% { background-position: 20% 100%; }
+    }
+
+    /* Animated floating ambient blobs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(80px);
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: 0;
+      animation: orbFloat 16s ease-in-out infinite alternate;
+    }
+    .ambient-orb-1 {
+      width: 340px; height: 340px;
+      background: linear-gradient(135deg, #10b981, #0ea5e9);
+      top: -80px; left: -80px;
+    }
+    .ambient-orb-2 {
+      width: 380px; height: 380px;
+      background: linear-gradient(135deg, #3b82f6, #14b8a6);
+      bottom: -100px; right: -80px;
+      animation-delay: -6s;
+      animation-duration: 20s;
+    }
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(45px, 35px) scale(1.12); }
+      100% { transform: translate(-25px, 50px) scale(0.95); }
+    }
+
+    /* Keep app content above orbs */
+    #loginScreen, #appShell, #toast, #deleteModal {
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Smooth elastic view transitions */
     .fade-in {
-      animation: fadeInUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: elasticIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(16px) scale(0.985); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    @keyframes elasticIn {
+      0% { opacity: 0; transform: translateY(26px) scale(0.95); filter: blur(4px); }
+      70% { opacity: 1; transform: translateY(-3px) scale(1.008); filter: blur(0); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
     }
 
-    /* Staggered card entrance */
-    .stagger-1 { animation: fadeInUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both; }
-    .stagger-2 { animation: fadeInUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.10s both; }
-    .stagger-3 { animation: fadeInUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both; }
-    .stagger-4 { animation: fadeInUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both; }
+    /* Staggered card entrance with zoom */
+    .stagger-1 { animation: cardPop 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both; }
+    .stagger-2 { animation: cardPop 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.13s both; }
+    .stagger-3 { animation: cardPop 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.21s both; }
+    .stagger-4 { animation: cardPop 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.29s both; }
+    @keyframes cardPop {
+      0% { opacity: 0; transform: translateY(28px) scale(0.92); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
 
-    /* Premium floating hover card */
+    /* Premium floating hover card with spotlight sheen */
     .premium-card {
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
                   border-color 0.25s ease;
     }
+    .premium-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 20%, rgba(255,255,255,0.65) 50%, transparent 80%);
+      transform: translateX(-120%);
+      transition: transform 0.75s ease;
+      pointer-events: none;
+    }
+    .premium-card:hover::before {
+      transform: translateX(120%);
+    }
     .premium-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 22px 40px -15px rgba(15, 23, 42, 0.14);
+      transform: translateY(-8px) scale(1.015);
+      box-shadow: 0 28px 50px -18px rgba(15, 23, 42, 0.20), 0 0 0 1px rgba(16, 185, 129, 0.15);
     }
     .premium-card:active {
-      transform: translateY(-1px) scale(0.99);
+      transform: translateY(-2px) scale(0.985);
     }
 
-    /* Subtle ambient floating animation for logo emblem */
+    /* Animated icon bounce inside cards */
+    .premium-card:hover svg {
+      animation: iconBounce 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+    @keyframes iconBounce {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      35% { transform: scale(1.16) rotate(-6deg); }
+      70% { transform: scale(1.08) rotate(4deg); }
+    }
+
+    /* Subtle ambient floating + glow animation for logo emblem */
     @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
+      0%, 100% { transform: translateY(0px) rotate(0deg); filter: drop-shadow(0 8px 16px rgba(16, 185, 129, 0.22)); }
+      50% { transform: translateY(-7px) rotate(1.5deg); filter: drop-shadow(0 16px 24px rgba(11, 59, 120, 0.26)); }
     }
     .float-slow {
-      animation: floatSlow 4s ease-in-out infinite;
+      animation: floatSlow 3.8s ease-in-out infinite;
     }
 
-    /* Button shimmer effect */
+    /* Button shimmer + glow pulse */
     .btn-shimmer {
       position: relative;
       overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.25s ease;
     }
     .btn-shimmer::after {
       content: '';
@@ -70,29 +143,50 @@
       left: -100%;
       width: 60%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
       transform: skewX(-20deg);
-      transition: left 0.65s ease;
+      animation: autoShimmer 3.2s infinite;
     }
-    .btn-shimmer:hover::after {
-      left: 140%;
+    @keyframes autoShimmer {
+      0% { left: -100%; }
+      40%, 100% { left: 160%; }
+    }
+    .btn-shimmer:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -8px rgba(14, 116, 116, 0.45);
+    }
+
+    /* Animated gradient header bar for Follow-Up panel */
+    .animated-gradient-bar {
+      background: linear-gradient(270deg, #0f172a, #1e3a8a, #0f766e, #0f172a);
+      background-size: 300% 300%;
+      animation: gradientFlow 10s ease infinite;
+    }
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
     }
 
     /* Table row smooth hover & entrance */
     @keyframes rowFade {
-      from { opacity: 0; transform: translateX(-6px); }
+      from { opacity: 0; transform: translateX(-14px); }
       to { opacity: 1; transform: translateX(0); }
     }
     tbody tr {
-      animation: rowFade 0.28s ease-out both;
-      transition: background-color 0.2s ease, transform 0.2s ease;
+      animation: rowFade 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    tbody tr:hover {
+      transform: scale(1.004);
+      box-shadow: inset 3px 0 0 #10b981;
     }
 
     /* Glassmorphism header */
     .glass-header {
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
     }
 
     /* Custom subtle scrollbar for tables */
@@ -114,6 +208,10 @@
   </style>
 </head>
 <body class="text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Animated Ambient Background Orbs -->
+  <div class="ambient-orb ambient-orb-1"></div>
+  <div class="ambient-orb ambient-orb-2"></div>
 
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-5 py-3 rounded-2xl bg-slate-900 text-white text-sm font-medium shadow-xl flex items-center gap-2.5 fade-in">
@@ -289,7 +387,7 @@
       <section id="dashboardView" class="space-y-8 fade-in">
         <!-- Follow-Up Reminders Dashboard Panel -->
         <div class="max-w-5xl mx-auto bg-white/95 backdrop-blur-sm rounded-3xl border border-slate-200/80 shadow-lg shadow-slate-900/5 overflow-hidden stagger-1">
-          <div class="px-5 sm:px-6 py-4 bg-gradient-to-r from-slate-900 via-slate-800 to-blue-950 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="px-5 sm:px-6 py-4 animated-gradient-bar text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h2 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
                 <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -664,10 +762,9 @@
   <!-- Firebase + App Logic -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import {
-      getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+      getDatabase, ref, onValue, push, set, update, remove
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
 
     // Categories Configuration
     const CATEGORIES = {
@@ -680,10 +777,21 @@
     };
 
     // App State
-    let db = null;
-    let auth = null;
-    let user = null;
+    let rtdb = null;
     let isFirebaseLive = false;
+    const appId = 'helping-human-portal';
+
+    // Connected to your Firebase Realtime Database
+    const RTDB_CONFIG = {
+      databaseURL: "https://sunnydevanand-fe5ed-default-rtdb.asia-southeast1.firebasedatabase.app/"
+    };
+
+    // App State
+    let rtdb = null;
+    let isFirebaseLive = false;
+    // 👇 Multi-site linking ke liye:
+    // Same database chahiye to sabhi sites me same appId rakhein.
+    // Alag-alag data chahiye to har site me unique appId daalein (e.g. 'branch-patna', 'branch-delhi').
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'helping-human-portal';
 
     // In-memory store keyed by category
@@ -746,9 +854,9 @@
 
     function setSyncStatus(mode) {
       if (mode === 'live') {
-        syncBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
+        syncBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-xs';
         syncDot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
-        syncText.textContent = 'Live Sync';
+        syncText.textContent = 'Live Sync • Connected';
       } else {
         syncBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 border border-slate-200';
         syncDot.className = 'w-2 h-2 rounded-full bg-slate-400';
@@ -756,52 +864,37 @@
       }
     }
 
-    // Initialize Firebase safely
+    // Initialize Firebase Realtime Database safely
     async function initFirebase() {
       try {
-        if (typeof __firebase_config === 'undefined') {
-          setSyncStatus('local');
-          return;
-        }
-        const firebaseConfig = JSON.parse(__firebase_config);
-        const app = initializeApp(firebaseConfig);
-        db = getFirestore(app);
-        auth = getAuth(app);
-
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          const cred = await signInWithCustomToken(auth, __initial_auth_token);
-          user = cred.user;
-        } else {
-          const cred = await signInAnonymously(auth);
-          user = cred.user;
-        }
-
-        if (user) {
-          isFirebaseLive = true;
-          setSyncStatus('live');
-          attachRealtimeListeners();
-        }
+        const app = initializeApp(RTDB_CONFIG);
+        rtdb = getDatabase(app);
+        isFirebaseLive = true;
+        setSyncStatus('live');
+        attachRealtimeListeners();
       } catch (err) {
-        console.warn('Firebase unavailable, using in-memory mode:', err);
+        console.warn('Firebase RTDB unavailable, using local mode:', err);
         setSyncStatus('local');
       }
     }
 
     // Real-time listeners for all 6 categories
     function attachRealtimeListeners() {
-      if (!db || !user) return;
+      if (!rtdb) return;
       Object.keys(CATEGORIES).forEach((cat) => {
-        const colRef = collection(db, 'artifacts', appId, 'public', 'data', `leads_${cat}`);
-        onSnapshot(
-          colRef,
+        const catRef = ref(rtdb, `${appId}/leads_${cat}`);
+        onValue(
+          catRef,
           (snapshot) => {
-            store[cat] = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+            const val = snapshot.val() || {};
+            store[cat] = Object.entries(val).map(([id, data]) => ({ id, ...data }));
             updateAllCounts();
             renderFollowUps();
             if (currentCategory === cat) renderLeadsTable();
           },
           (error) => {
-            console.error(`Snapshot error for ${cat}:`, error);
+            console.error(`RTDB error for ${cat}:`, error);
+            setSyncStatus('local');
           }
         );
       });
@@ -1042,13 +1135,13 @@
       };
 
       try {
-        if (isFirebaseLive && db && user) {
-          const colRef = collection(db, 'artifacts', appId, 'public', 'data', `leads_${currentCategory}`);
+        if (isFirebaseLive && rtdb) {
           if (editingId) {
-            await updateDoc(doc(colRef, editingId), payload);
+            await update(ref(rtdb, `${appId}/leads_${currentCategory}/${editingId}`), payload);
             showToast('Entry updated live');
           } else {
-            await addDoc(colRef, payload);
+            const newRef = push(ref(rtdb, `${appId}/leads_${currentCategory}`));
+            await set(newRef, payload);
             showToast('Entry saved live');
           }
         } else {
@@ -1084,8 +1177,8 @@
       pendingDelete = null;
 
       try {
-        if (isFirebaseLive && db && user) {
-          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', `leads_${category}`, id));
+        if (isFirebaseLive && rtdb) {
+          await remove(ref(rtdb, `${appId}/leads_${category}/${id}`));
           showToast('Entry deleted live');
         } else {
           store[category] = store[category].filter((x) => x.id !== id);
@@ -1126,6 +1219,7 @@
     // Auth Check
     function checkAuth() {
       if (isAuthenticated) {
+        followUpFilter = 'today';
         loginScreen.classList.add('hidden');
         appShell.classList.remove('hidden');
         updateAllCounts();
