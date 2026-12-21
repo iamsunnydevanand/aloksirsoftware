@@ -66,7 +66,7 @@
       position: relative;
       z-index: 10;
     }
-    #toast, #deleteModal {
+    #toast, #deleteModal, #passwordModal {
       z-index: 50;
     }
 
@@ -329,83 +329,79 @@
     </div>
   </div>
 
-  <!-- 1. LOGIN SCREEN -->
-  <div id="loginScreen" class="flex-1 flex items-center justify-center p-4 bg-gradient-to-br from-emerald-50/80 via-white to-teal-50/70">
-    <div class="w-full max-w-md bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl shadow-emerald-950/10 border border-emerald-200/80 overflow-hidden fade-in">
-      <!-- Helping Human Infratech Pvt. Ltd. Logo Header -->
-      <div class="px-4 sm:px-8 pt-8 sm:pt-10 pb-6 sm:pb-8 bg-gradient-to-b from-[#F4FFF8] to-white border-b border-slate-100 flex items-center justify-center gap-2.5 sm:gap-4">
-        <!-- Circular Green & Blue Shaking Hands Emblem with Yellow Ring -->
-        <svg class="w-16 h-16 sm:w-24 sm:h-24 shrink-0 float-slow" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="hhGreen" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#38B000"/>
-              <stop offset="100%" stop-color="#007F3F"/>
-            </linearGradient>
-            <linearGradient id="hhBlue" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#0077B6"/>
-              <stop offset="100%" stop-color="#023E8A"/>
-            </linearGradient>
-          </defs>
-          <!-- Outer yellow ring -->
-          <circle cx="60" cy="60" r="54" fill="#FFFFFF" stroke="#FFD60A" stroke-width="6.5"/>
-          <!-- Inner green ring -->
-          <circle cx="60" cy="60" r="47.5" fill="none" stroke="#008C3A" stroke-width="3.2"/>
-          <!-- Left Person (Green) -->
-          <circle cx="40" cy="36" r="8" fill="url(#hhGreen)"/>
-          <path d="M27 52 C29 44, 42 46, 46 58 C50 70, 50 84, 41 92 C32 82, 23 68, 27 52 Z" fill="url(#hhGreen)"/>
-          <!-- Right Person (Blue) -->
-          <circle cx="80" cy="36" r="8" fill="url(#hhBlue)"/>
-          <path d="M93 52 C91 44, 78 46, 74 58 C70 70, 70 84, 79 92 C88 82, 97 68, 93 52 Z" fill="url(#hhBlue)"/>
-          <!-- Interlocking Arms forming H -->
-          <path d="M36 58 C46 69, 72 69, 84 56 C78 72, 42 74, 36 58 Z" fill="url(#hhGreen)"/>
-          <path d="M84 56 C74 68, 48 68, 36 58 C44 73, 76 73, 84 56 Z" fill="url(#hhBlue)" opacity="0.88"/>
-        </svg>
-
-        <!-- Typography -->
-        <div class="text-left leading-none shrink-0">
-          <div class="flex items-center gap-1.5 sm:gap-2 font-black text-xl sm:text-[26px] tracking-tight whitespace-nowrap">
-            <span class="text-[#0B3B78]">HELPING</span>
-            <span class="text-[#009933] inline-flex items-center">
-              H
-              <span class="relative inline-block">
-                U
-                <!-- Two tiny blue squares inside the U -->
-                <span class="absolute top-[2px] left-[22%] w-[4px] h-[4px] bg-[#0B3B78] rounded-[1px]"></span>
-                <span class="absolute top-[2px] right-[22%] w-[4px] h-[4px] bg-[#0B3B78] rounded-[1px]"></span>
-              </span>
-              MAN
-            </span>
-          </div>
-          <div class="text-right text-[11px] sm:text-xs font-extrabold text-slate-900 mt-1.5 tracking-wide">
-            Infratech Pvt. Ltd.
-          </div>
+  <!-- Change Password Modal -->
+  <div id="passwordModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 fade-in">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-slate-900 leading-tight">Change Password</h3>
+          <p class="text-xs text-slate-500">Update your admin login password</p>
         </div>
       </div>
 
-      <!-- Login Form -->
-      <form id="loginForm" class="p-6 sm:p-8 space-y-5">
+      <form id="changePasswordForm" class="space-y-3.5">
         <div>
-          <label for="loginUsername" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Username / ID</label>
-          <input
-            type="text"
-            id="loginUsername"
-            required
-            placeholder="e.g. admin"
-            class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-teal-600 focus:ring-4 focus:ring-teal-500/10 outline-none text-sm font-medium transition"
-          />
+          <label for="oldPwdInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Current Password</label>
+          <input type="password" id="oldPwdInput" required placeholder="Enter current password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-emerald-600 outline-none text-sm transition" />
+        </div>
+        <div>
+          <label for="newPwdInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">New Password</label>
+          <input type="password" id="newPwdInput" required minlength="4" placeholder="Minimum 4 characters" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-emerald-600 outline-none text-sm transition" />
+        </div>
+        <div>
+          <label for="confirmPwdInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Confirm New Password</label>
+          <input type="password" id="confirmPwdInput" required minlength="4" placeholder="Re-enter new password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-emerald-600 outline-none text-sm transition" />
+        </div>
+
+        <p id="pwdChangeError" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button type="button" id="cancelPwdBtn" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition">Update Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 1. LOGIN SCREEN -->
+  <section id="loginScreen" class="min-h-screen flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-md bg-white/95 backdrop-blur-sm rounded-3xl shadow-2xl border border-slate-200/80 p-6 sm:p-8 fade-in">
+      <!-- Brand Header -->
+      <div class="flex flex-col items-center text-center mb-7">
+        <div class="float-slow bg-white rounded-full p-1 shadow-lg border border-slate-100 mb-4">
+          <svg class="w-16 h-16" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="60" r="54" fill="#FFFFFF" stroke="#FFD60A" stroke-width="7"/>
+            <circle cx="60" cy="60" r="47" fill="none" stroke="#008C3A" stroke-width="3.5"/>
+            <circle cx="40" cy="36" r="8" fill="#16A34A"/>
+            <path d="M27 52 C29 44, 42 46, 46 58 C50 70, 50 84, 41 92 C32 82, 23 68, 27 52 Z" fill="#16A34A"/>
+            <circle cx="80" cy="36" r="8" fill="#0B3B78"/>
+            <path d="M93 52 C91 44, 78 46, 74 58 C70 70, 70 84, 79 92 C88 82, 97 68, 93 52 Z" fill="#0B3B78"/>
+            <path d="M36 58 C46 69, 72 69, 84 56 C78 72, 42 74, 36 58 Z" fill="#16A34A"/>
+            <path d="M84 56 C74 68, 48 68, 36 58 C44 73, 76 73, 84 56 Z" fill="#0B3B78" opacity="0.88"/>
+          </svg>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-black tracking-tight text-slate-900">
+          HELPING <span class="text-emerald-600">HUMAN</span>
+        </h1>
+        <p class="text-xs font-semibold text-slate-500 mt-0.5">Infratech Pvt. Ltd. • Lead Management Portal</p>
+      </div>
+
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label for="loginUsername" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Username</label>
+          <input type="text" id="loginUsername" required autocomplete="username" placeholder="Enter username" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/15 outline-none text-sm font-medium transition" />
         </div>
 
         <div>
-          <label for="loginPassword" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Password</label>
+          <label for="loginPassword" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Password</label>
           <div class="relative">
-            <input
-              type="password"
-              id="loginPassword"
-              required
-              placeholder="Enter your password"
-              class="w-full px-4 py-3 pr-11 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-teal-600 focus:ring-4 focus:ring-teal-500/10 outline-none text-sm font-medium transition"
-            />
-            <button type="button" id="togglePwdBtn" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1">
+            <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Enter password" class="w-full pl-4 pr-11 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/15 outline-none text-sm font-medium transition" />
+            <button type="button" id="togglePwdBtn" title="Show/Hide Password" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 transition p-1">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                 <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
@@ -415,22 +411,19 @@
         </div>
 
         <p id="loginError" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2.5">
-          Invalid Username or Password. Please try again.
+          Invalid username or password. Please try again.
         </p>
 
-        <button
-          type="submit"
-          class="btn-shimmer w-full py-3.5 px-2 sm:px-4 rounded-xl bg-gradient-to-r from-[#2D6E62] to-[#0E7474] hover:from-[#24594F] hover:to-[#0B5E5E] active:scale-[0.98] text-white font-bold text-[12px] sm:text-sm tracking-tight whitespace-nowrap shadow-lg shadow-teal-900/25 transition flex items-center justify-center"
-        >
+        <button type="submit" class="btn-shimmer w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#064E3B] via-[#047857] to-[#0F766E] text-white font-bold text-xs sm:text-sm whitespace-nowrap shadow-lg shadow-emerald-900/20">
           Login to Senior Associate Manager Panel
         </button>
-
-        <p class="text-center text-[11px] font-medium text-slate-400">
-          Authorized Personnel Only &bull; Helping Human Infratech Pvt. Ltd.
-        </p>
       </form>
+
+      <p class="text-center text-[11px] font-semibold text-slate-400 mt-6">
+        Authorized Personnel Only • Secure Access
+      </p>
     </div>
-  </div>
+  </section>
 
   <!-- 2. MAIN APP SHELL -->
   <div id="appShell" class="hidden min-h-screen flex flex-col">
@@ -471,6 +464,13 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
             <span class="hidden xs:inline sm:inline">Sync Now</span>
+          </button>
+
+          <button id="openPwdModalBtn" title="Change Password" class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/20 transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+            <span class="hidden md:inline">Password</span>
           </button>
 
           <button id="logoutBtn" class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-white/10 hover:bg-rose-500/90 border border-white/20 transition flex items-center gap-1.5">
@@ -963,6 +963,8 @@
     };
 
     const STORAGE_KEY = 'helping_human_leads_v1';
+    const AUTH_PASS_KEY = 'helping_human_admin_pass_v1';
+    let currentAdminPassword = localStorage.getItem(AUTH_PASS_KEY) || '1234';
 
     // In-memory store keyed by category
     const store = {
@@ -1044,84 +1046,98 @@
       window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
     }
 
+    // HTML Escape Helper to prevent XSS & broken table markup
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Update Top Navbar Live Sync Badge
     function setSyncStatus(mode = 'local') {
       if (mode === 'live') {
-        syncBadge.className = 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold bg-emerald-400/20 text-white border border-emerald-200/40 shadow-xs whitespace-nowrap';
+        isFirebaseConnected = true;
         syncDot.className = 'w-2 h-2 rounded-full bg-emerald-300 animate-pulse shrink-0';
         syncText.textContent = 'Live Sync';
+      } else if (mode === 'connecting') {
+        syncDot.className = 'w-2 h-2 rounded-full bg-amber-300 animate-pulse shrink-0';
+        syncText.textContent = 'Connecting...';
       } else {
-        syncBadge.className = 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold bg-amber-400/20 text-amber-50 border border-amber-200/40 shadow-xs whitespace-nowrap';
-        syncDot.className = 'w-2 h-2 rounded-full bg-amber-300 shrink-0';
-        syncText.textContent = 'Offline';
+        isFirebaseConnected = false;
+        syncDot.className = 'w-2 h-2 rounded-full bg-slate-300 shrink-0';
+        syncText.textContent = 'Offline Backup';
       }
     }
 
-    // View Navigation
-    function showView(viewName) {
-      [dashboardView, flatSubView, plotSubView, entryView].forEach((el) => el.classList.add('hidden'));
-      if (viewName === 'dashboard') dashboardView.classList.remove('hidden');
-      if (viewName === 'flatSub') flatSubView.classList.remove('hidden');
-      if (viewName === 'plotSub') plotSubView.classList.remove('hidden');
-      if (viewName === 'entry') entryView.classList.remove('hidden');
+    // Switch Active View
+    function showView(viewEl) {
+      [dashboardView, flatSubView, plotSubView, entryView].forEach((v) => v.classList.add('hidden'));
+      viewEl.classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function openCategory(catKey) {
-      currentCategory = catKey;
-      resetForm();
-      document.getElementById('entryViewTitle').textContent = `${CATEGORIES[catKey].label} Leads`;
-      document.getElementById('searchInput').value = '';
-      renderLeadsTable();
-      showView('entry');
-    }
-
-    // Update Badges & Counts
-    function updateAllCounts() {
-      const flatTotal =
+    // Update KPI Stat Cards & Category Badges
+    function updateCounts() {
+      const flatCount =
         store.flat_1bhk.length +
         store.flat_2bhk.length +
         store.flat_3bhk.length +
         store.flat_4bhk.length;
-      const plotTotal =
+      const plotCount =
         store.plot_investment.length +
         store.plot_ready_to_move.length;
+      const totalCount = flatCount + plotCount;
 
-      document.getElementById('flatTotalBadge').textContent = `${flatTotal} Leads`;
-      document.getElementById('plotTotalBadge').textContent = `${plotTotal} Leads`;
+      const todayStr = getLocalDateStr(0);
+      let todayCalls = 0;
+      Object.keys(store).forEach((cat) => {
+        store[cat].forEach((item) => {
+          if (item.followUpDate === todayStr) todayCalls++;
+        });
+      });
 
-      const totalAll = flatTotal + plotTotal;
-      const kpiTotal = document.getElementById('kpiTotalLeads');
-      if (kpiTotal) kpiTotal.textContent = totalAll;
-      const kpiFlat = document.getElementById('kpiFlatLeads');
-      if (kpiFlat) kpiFlat.textContent = flatTotal;
-      const kpiPlot = document.getElementById('kpiPlotLeads');
-      if (kpiPlot) kpiPlot.textContent = plotTotal;
+      document.getElementById('kpiTotalLeads').textContent = totalCount;
+      document.getElementById('kpiFlatLeads').textContent = flatCount;
+      document.getElementById('kpiPlotLeads').textContent = plotCount;
+      document.getElementById('kpiTodayCalls').textContent = todayCalls;
+
+      document.getElementById('flatTotalBadge').textContent = `${flatCount} ${flatCount === 1 ? 'Lead' : 'Leads'}`;
+      document.getElementById('plotTotalBadge').textContent = `${plotCount} ${plotCount === 1 ? 'Lead' : 'Leads'}`;
 
       document.getElementById('badge_flat_1bhk').textContent = store.flat_1bhk.length;
       document.getElementById('badge_flat_2bhk').textContent = store.flat_2bhk.length;
       document.getElementById('badge_flat_3bhk').textContent = store.flat_3bhk.length;
       document.getElementById('badge_flat_4bhk').textContent = store.flat_4bhk.length;
-      document.getElementById('badge_plot_investment').textContent = `${store.plot_investment.length} Leads`;
-      document.getElementById('badge_plot_ready_to_move').textContent = `${store.plot_ready_to_move.length} Leads`;
+
+      const invCount = store.plot_investment.length;
+      const readyCount = store.plot_ready_to_move.length;
+      document.getElementById('badge_plot_investment').textContent = `${invCount} ${invCount === 1 ? 'Lead' : 'Leads'}`;
+      document.getElementById('badge_plot_ready_to_move').textContent = `${readyCount} ${readyCount === 1 ? 'Lead' : 'Leads'}`;
     }
 
-    // Render Today / Tomorrow Follow-Ups
+    // Render Today / Tomorrow Follow-Up Reminders Table
     function renderFollowUps() {
       const todayStr = getLocalDateStr(0);
       const tomorrowStr = getLocalDateStr(1);
 
-      const allItems = [];
-      Object.keys(CATEGORIES).forEach((cat) => {
-        store[cat].forEach((item) => allItems.push({ ...item, _cat: cat }));
+      const todayItems = [];
+      const tomorrowItems = [];
+
+      Object.keys(store).forEach((cat) => {
+        store[cat].forEach((item) => {
+          if (item.followUpDate === todayStr) {
+            todayItems.push({ ...item, _cat: cat });
+          } else if (item.followUpDate === tomorrowStr) {
+            tomorrowItems.push({ ...item, _cat: cat });
+          }
+        });
       });
 
-      const todayList = allItems.filter((x) => x.followUpDate === todayStr);
-      const tomorrowList = allItems.filter((x) => x.followUpDate === tomorrowStr);
-
-      document.getElementById('todayFollowCount').textContent = todayList.length;
-      document.getElementById('tomorrowFollowCount').textContent = tomorrowList.length;
-      const kpiTodayCalls = document.getElementById('kpiTodayCalls');
-      if (kpiTodayCalls) kpiTodayCalls.textContent = todayList.length;
+      document.getElementById('todayFollowCount').textContent = todayItems.length;
+      document.getElementById('tomorrowFollowCount').textContent = tomorrowItems.length;
 
       const btnToday = document.getElementById('btnFollowToday');
       const btnTomorrow = document.getElementById('btnFollowTomorrow');
@@ -1137,7 +1153,7 @@
         subtitle.textContent = `Showing all follow-ups scheduled for Tomorrow (${tomorrowStr})`;
       }
 
-      const activeList = followUpFilter === 'today' ? todayList : tomorrowList;
+      const activeList = followUpFilter === 'today' ? todayItems : tomorrowItems;
       const tbody = document.getElementById('followUpTableBody');
       const emptyEl = document.getElementById('followUpEmpty');
       tbody.innerHTML = '';
@@ -1149,7 +1165,7 @@
       emptyEl.classList.add('hidden');
 
       activeList.forEach((item) => {
-        const catMeta = CATEGORIES[item._cat];
+        const catMeta = CATEGORIES[item._cat] || { label: item._cat, badgeColor: 'bg-slate-100 text-slate-700 border-slate-200' };
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-slate-50/90 transition';
         tr.innerHTML = `
@@ -1158,14 +1174,14 @@
           </td>
           <td class="px-4 py-3.5 font-bold text-slate-900 whitespace-nowrap">${escapeHtml(item.name || '-')}</td>
           <td class="px-4 py-3.5 whitespace-nowrap">
-            <a href="tel:${escapeHtml(item.mobile || '')}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white text-xs font-bold transition">
+            <a href="tel:${escapeHtml(item.mobile || '')}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white text-xs font-bold transition">
               ${escapeHtml(item.mobile || '-')}
             </a>
           </td>
           <td class="px-4 py-3.5 font-semibold text-emerald-700 whitespace-nowrap">${escapeHtml(item.budget || '-')}</td>
           <td class="px-4 py-3.5 text-slate-600 max-w-[200px] truncate">${escapeHtml(item.remark || '-')}</td>
           <td class="px-5 py-3.5 text-right whitespace-nowrap">
-            <button data-jump-cat="${item._cat}" data-jump-id="${item.id}" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-emerald-600 text-white text-xs font-bold transition">
+            <button data-jump-cat="${escapeHtml(item._cat)}" data-jump-id="${escapeHtml(item.id)}" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-emerald-600 text-white text-xs font-bold transition">
               View / Edit
             </button>
           </td>
@@ -1183,66 +1199,16 @@
       });
     }
 
-    // Listen to Firebase Realtime Database updates
-    function attachFirebaseListeners() {
-      if (!rtdb) {
-        setSyncStatus('local');
-        return;
-      }
-
-      // Monitor real-time connection state
-      const connectedRef = ref(rtdb, '.info/connected');
-      onValue(connectedRef, (snap) => {
-        isFirebaseConnected = snap.val() === true;
-        setSyncStatus(isFirebaseConnected ? 'live' : 'local');
-      }, () => {
-        isFirebaseConnected = false;
-        setSyncStatus('local');
-      });
-
-      // Subscribe to all 6 categories
-      Object.keys(CATEGORIES).forEach((cat) => {
-        const catRef = ref(rtdb, `${FIREBASE_APP_ID}/${cat}`);
-        onValue(catRef, (snapshot) => {
-          const data = snapshot.val();
-          if (data && typeof data === 'object') {
-            store[cat] = Object.entries(data)
-              .map(([id, val]) => ({ id, ...val }))
-              .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-          } else {
-            store[cat] = [];
-          }
-          saveToLocalStorage();
-          updateAllCounts();
-          renderFollowUps();
-          if (currentCategory === cat) renderLeadsTable();
-        }, (err) => {
-          console.warn(`Firebase read error for ${cat}:`, err);
-        });
-      });
-    }
-
-    // Escape HTML
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    // Render Leads Table for currentCategory
+    // Render Leads Table for Current Category with Live Search
     function renderLeadsTable() {
       if (!currentCategory) return;
-      const query = document.getElementById('searchInput').value.trim().toLowerCase();
       const list = store[currentCategory] || [];
+      const query = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
 
       const filtered = query
-        ? list.filter((x) =>
-            [x.sno, x.name, x.mobile, x.profession, x.budget, x.requirement, x.remark, x.followUpDate]
-              .join(' ')
-              .toLowerCase()
-              .includes(query)
+        ? list.filter((item) =>
+            [item.sno, item.name, item.mobile, item.profession, item.date, item.budget, item.requirement, item.followUpDate, item.remark]
+              .some((v) => String(v || '').toLowerCase().includes(query))
           )
         : list;
 
@@ -1259,52 +1225,77 @@
 
       filtered.forEach((item, idx) => {
         const tr = document.createElement('tr');
-        tr.className = 'hover:bg-slate-50/80 transition';
+        tr.className = 'hover:bg-slate-50/90 transition';
         tr.innerHTML = `
-          <td class="px-4 py-3 font-semibold text-slate-600">${escapeHtml(item.sno || idx + 1)}</td>
-          <td class="px-4 py-3 font-bold text-slate-900 whitespace-nowrap">${escapeHtml(item.name || '-')}</td>
-          <td class="px-4 py-3 whitespace-nowrap">
-            <a href="tel:${escapeHtml(item.mobile || '')}" class="text-blue-600 font-semibold hover:underline">${escapeHtml(item.mobile || '-')}</a>
+          <td class="px-4 py-3.5 font-bold text-slate-500 whitespace-nowrap">${escapeHtml(item.sno || idx + 1)}</td>
+          <td class="px-4 py-3.5 font-bold text-slate-900 whitespace-nowrap">${escapeHtml(item.name || '-')}</td>
+          <td class="px-4 py-3.5 whitespace-nowrap">
+            <a href="tel:${escapeHtml(item.mobile || '')}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white text-xs font-bold transition">
+              ${escapeHtml(item.mobile || '-')}
+            </a>
           </td>
-          <td class="px-4 py-3 text-slate-600">${escapeHtml(item.profession || '-')}</td>
-          <td class="px-4 py-3 text-slate-600 whitespace-nowrap">${escapeHtml(item.date || '-')}</td>
-          <td class="px-4 py-3 font-semibold text-emerald-700 whitespace-nowrap">${escapeHtml(item.budget || '-')}</td>
-          <td class="px-4 py-3 text-slate-600 max-w-[180px] truncate">${escapeHtml(item.requirement || '-')}</td>
-          <td class="px-4 py-3 whitespace-nowrap">
-            ${item.followUpDate ? `<span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 font-semibold text-xs border border-amber-200">${escapeHtml(item.followUpDate)}</span>` : '-'}
+          <td class="px-4 py-3.5 text-slate-600 whitespace-nowrap">${escapeHtml(item.profession || '-')}</td>
+          <td class="px-4 py-3.5 text-slate-600 whitespace-nowrap">${escapeHtml(item.date || '-')}</td>
+          <td class="px-4 py-3.5 font-semibold text-emerald-700 whitespace-nowrap">${escapeHtml(item.budget || '-')}</td>
+          <td class="px-4 py-3.5 text-slate-600 max-w-[180px] truncate">${escapeHtml(item.requirement || '-')}</td>
+          <td class="px-4 py-3.5 whitespace-nowrap">
+            ${item.followUpDate
+              ? `<span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 text-xs font-bold">${escapeHtml(item.followUpDate)}</span>`
+              : '<span class="text-slate-400">-</span>'}
           </td>
-          <td class="px-4 py-3 text-slate-600 max-w-[180px] truncate">${escapeHtml(item.remark || '-')}</td>
-          <td class="px-4 py-3 text-right whitespace-nowrap">
-            <button data-edit="${item.id}" class="px-2.5 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white text-xs font-bold mr-1 transition">Edit</button>
-            <button data-del="${item.id}" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white text-xs font-bold transition">Delete</button>
+          <td class="px-4 py-3.5 text-slate-600 max-w-[180px] truncate">${escapeHtml(item.remark || '-')}</td>
+          <td class="px-4 py-3.5 text-right whitespace-nowrap space-x-1.5">
+            <button data-edit-id="${escapeHtml(item.id)}" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-blue-600 hover:text-white text-slate-700 text-xs font-bold transition">Edit</button>
+            <button data-del-id="${escapeHtml(item.id)}" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 hover:text-white text-rose-600 text-xs font-bold transition">Delete</button>
           </td>
         `;
         tbody.appendChild(tr);
       });
 
-      tbody.querySelectorAll('[data-edit]').forEach((btn) => {
-        btn.addEventListener('click', () => startEdit(currentCategory, btn.getAttribute('data-edit')));
+      tbody.querySelectorAll('[data-edit-id]').forEach((btn) => {
+        btn.addEventListener('click', () => startEdit(currentCategory, btn.getAttribute('data-edit-id')));
       });
-      tbody.querySelectorAll('[data-del]').forEach((btn) => {
+      tbody.querySelectorAll('[data-del-id]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          pendingDelete = { category: currentCategory, id: btn.getAttribute('data-del') };
+          pendingDelete = { category: currentCategory, id: btn.getAttribute('data-del-id') };
           document.getElementById('deleteModal').classList.remove('hidden');
         });
       });
     }
 
-    // Form Helpers
-    function resetForm() {
+    // Refresh all visible UI elements
+    function refreshAllUI() {
+      updateCounts();
+      renderFollowUps();
+      if (currentCategory) {
+        renderLeadsTable();
+      }
+    }
+
+    // Reset Lead Entry Form
+    function resetLeadForm() {
       editingId = null;
       document.getElementById('leadForm').reset();
       document.getElementById('fDate').value = getLocalDateStr(0);
-      document.getElementById('formHeading').innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Add New Entry';
+      document.getElementById('formHeading').innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Add New Entry`;
       document.getElementById('saveEntryText').textContent = 'Save Entry';
       document.getElementById('cancelEditBtn').classList.add('hidden');
     }
 
+    // Open a Specific Category Lead View
+    function openCategory(cat) {
+      if (!CATEGORIES[cat]) return;
+      currentCategory = cat;
+      document.getElementById('entryViewTitle').textContent = `${CATEGORIES[cat].label} Leads`;
+      document.getElementById('searchInput').value = '';
+      resetLeadForm();
+      renderLeadsTable();
+      showView(entryView);
+    }
+
+    // Populate Form for Editing an Existing Lead
     function startEdit(cat, id) {
-      const item = (store[cat] || []).find((x) => x.id === id);
+      const item = (store[cat] || []).find((entry) => entry.id === id);
       if (!item) return;
       editingId = id;
       document.getElementById('fSno').value = item.sno || '';
@@ -1317,56 +1308,223 @@
       document.getElementById('fFollowUp').value = item.followUpDate || '';
       document.getElementById('fRemark').value = item.remark || '';
 
-      document.getElementById('formHeading').innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span> Edit Entry';
+      document.getElementById('formHeading').innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span> Edit Entry`;
       document.getElementById('saveEntryText').textContent = 'Update Entry';
       document.getElementById('cancelEditBtn').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Save / Update Lead
+    // Listen to Firebase Realtime Database Updates
+    let firebaseListenersAttached = false;
+    function attachFirebaseListeners() {
+      if (!rtdb) {
+        setSyncStatus('local');
+        return;
+      }
+      if (firebaseListenersAttached) return;
+      firebaseListenersAttached = true;
+
+      // Monitor real-time connection state
+      const connectedRef = ref(rtdb, '.info/connected');
+      onValue(connectedRef, (snap) => {
+        if (snap.val() === true) {
+          setSyncStatus('live');
+        } else {
+          setSyncStatus('local');
+        }
+      });
+
+      // Listen for synced admin password
+      const passRef = ref(rtdb, `${FIREBASE_APP_ID}/settings/adminPassword`);
+      onValue(passRef, (snap) => {
+        const val = snap.val();
+        if (typeof val === 'string' && val.length >= 4) {
+          currentAdminPassword = val;
+          localStorage.setItem(AUTH_PASS_KEY, val);
+        }
+      });
+
+      // Listen for all 6 lead categories in real time
+      Object.keys(store).forEach((cat) => {
+        const catRef = ref(rtdb, `${FIREBASE_APP_ID}/leads/${cat}`);
+        onValue(
+          catRef,
+          (snap) => {
+            const data = snap.val();
+            if (data && typeof data === 'object') {
+              store[cat] = Object.entries(data)
+                .map(([key, val]) => ({ id: key, ...val }))
+                .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            } else {
+              store[cat] = [];
+            }
+            saveToLocalStorage();
+            refreshAllUI();
+          },
+          (err) => {
+            console.warn(`Firebase read error (${cat}):`, err);
+            setSyncStatus('local');
+          }
+        );
+      });
+    }
+
+    // ---------------- EVENT LISTENERS ----------------
+
+    // Login Password Visibility Toggle
+    togglePwdBtn.addEventListener('click', () => {
+      loginPassword.type = loginPassword.type === 'password' ? 'text' : 'password';
+    });
+
+    // Login Form Submit
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const user = loginUsername.value.trim().toLowerCase();
+      const pass = loginPassword.value;
+
+      if (user === 'admin' && pass === currentAdminPassword) {
+        isAuthenticated = true;
+        sessionStorage.setItem('hh_logged_in', '1');
+        loginError.classList.add('hidden');
+        loginScreen.classList.add('hidden');
+        appShell.classList.remove('hidden');
+        showView(dashboardView);
+        refreshAllUI();
+        attachFirebaseListeners();
+        showToast('Welcome back, Admin');
+      } else {
+        loginError.classList.remove('hidden');
+      }
+    });
+
+    // Logout
+    logoutBtn.addEventListener('click', () => {
+      isAuthenticated = false;
+      sessionStorage.removeItem('hh_logged_in');
+      loginForm.reset();
+      loginError.classList.add('hidden');
+      appShell.classList.add('hidden');
+      loginScreen.classList.remove('hidden');
+      showToast('Logged out successfully');
+    });
+
+    // Header Logo -> Home Dashboard
+    headerHomeBtn.addEventListener('click', () => {
+      currentCategory = null;
+      showView(dashboardView);
+      refreshAllUI();
+    });
+
+    // Sync Now Button
+    document.getElementById('syncNowBtn').addEventListener('click', () => {
+      const icon = document.getElementById('syncNowIcon');
+      icon.classList.add('animate-spin');
+      setTimeout(() => icon.classList.remove('animate-spin'), 750);
+
+      if (rtdb) {
+        attachFirebaseListeners();
+        refreshAllUI();
+        showToast(isFirebaseConnected ? 'Synced with Firebase Live' : 'Local backup refreshed');
+      } else {
+        loadFromLocalStorage();
+        refreshAllUI();
+        showToast('Local data refreshed');
+      }
+    });
+
+    // Follow-Up Today / Tomorrow Toggle
+    document.getElementById('btnFollowToday').addEventListener('click', () => {
+      followUpFilter = 'today';
+      renderFollowUps();
+    });
+    document.getElementById('btnFollowTomorrow').addEventListener('click', () => {
+      followUpFilter = 'tomorrow';
+      renderFollowUps();
+    });
+
+    // Dashboard Category Navigation (FLAT & PLOT)
+    document.getElementById('btnSelectFlat').addEventListener('click', () => showView(flatSubView));
+    document.getElementById('btnSelectPlot').addEventListener('click', () => showView(plotSubView));
+
+    // Sub-menu Back Buttons
+    document.getElementById('backFromFlatSub').addEventListener('click', () => showView(dashboardView));
+    document.getElementById('backFromPlotSub').addEventListener('click', () => showView(dashboardView));
+
+    // Flat Sub-Category Cards
+    document.getElementById('btnSelect1Bhk').addEventListener('click', () => openCategory('flat_1bhk'));
+    document.getElementById('btnSelect2Bhk').addEventListener('click', () => openCategory('flat_2bhk'));
+    document.getElementById('btnSelect3Bhk').addEventListener('click', () => openCategory('flat_3bhk'));
+    document.getElementById('btnSelect4Bhk').addEventListener('click', () => openCategory('flat_4bhk'));
+
+    // Plot Sub-Category Cards
+    document.getElementById('btnSelectInvestment').addEventListener('click', () => openCategory('plot_investment'));
+    document.getElementById('btnSelectReady').addEventListener('click', () => openCategory('plot_ready_to_move'));
+
+    // Entry View Back Button
+    document.getElementById('backFromEntry').addEventListener('click', () => {
+      if (currentCategory && CATEGORIES[currentCategory]?.group === 'FLAT') {
+        showView(flatSubView);
+      } else if (currentCategory && CATEGORIES[currentCategory]?.group === 'PLOT') {
+        showView(plotSubView);
+      } else {
+        showView(dashboardView);
+      }
+      currentCategory = null;
+    });
+
+    // Cancel Edit Button
+    document.getElementById('cancelEditBtn').addEventListener('click', resetLeadForm);
+
+    // Search Input
+    document.getElementById('searchInput').addEventListener('input', renderLeadsTable);
+
+    // Lead Form Save / Update
     document.getElementById('leadForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!currentCategory) return;
 
-      const payload = {
-        sno: document.getElementById('fSno').value.trim() || String((store[currentCategory].length || 0) + 1),
+      const list = store[currentCategory] || [];
+      const isEditing = Boolean(editingId);
+      const id = isEditing ? editingId : `lead_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      const existing = isEditing ? list.find((x) => x.id === id) : null;
+
+      const entry = {
+        id,
+        sno: document.getElementById('fSno').value.trim() || String(list.length + 1),
         name: document.getElementById('fName').value.trim(),
         mobile: document.getElementById('fMobile').value.trim(),
         profession: document.getElementById('fProfession').value.trim(),
-        date: document.getElementById('fDate').value,
+        date: document.getElementById('fDate').value || getLocalDateStr(0),
         budget: document.getElementById('fBudget').value.trim(),
         requirement: document.getElementById('fRequirement').value.trim(),
-        followUpDate: document.getElementById('fFollowUp').value,
+        followUpDate: document.getElementById('fFollowUp').value || '',
         remark: document.getElementById('fRemark').value.trim(),
+        createdAt: existing?.createdAt || Date.now(),
         updatedAt: Date.now()
       };
 
-      try {
-        if (editingId) {
-          const idx = store[currentCategory].findIndex((x) => x.id === editingId);
-          if (idx > -1) store[currentCategory][idx] = { id: editingId, ...payload };
-          if (rtdb) {
-            await set(ref(rtdb, `${FIREBASE_APP_ID}/${currentCategory}/${editingId}`), payload);
-          }
-          showToast('Entry updated & synced live');
-        } else {
-          const newId = (typeof crypto !== 'undefined' && crypto.randomUUID)
-            ? crypto.randomUUID()
-            : 'lead_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
-          store[currentCategory].unshift({ id: newId, ...payload });
-          if (rtdb) {
-            await set(ref(rtdb, `${FIREBASE_APP_ID}/${currentCategory}/${newId}`), payload);
-          }
-          showToast('Entry saved & synced live');
+      // Update local state immediately for snappy UX
+      if (isEditing) {
+        const idx = list.findIndex((x) => x.id === id);
+        if (idx !== -1) list[idx] = entry;
+      } else {
+        list.unshift(entry);
+      }
+      saveToLocalStorage();
+      refreshAllUI();
+      resetLeadForm();
+
+      // Sync to Firebase Realtime Database
+      if (rtdb) {
+        try {
+          await set(ref(rtdb, `${FIREBASE_APP_ID}/leads/${currentCategory}/${id}`), entry);
+          showToast(isEditing ? 'Entry updated & synced live' : 'Entry saved & synced live');
+        } catch (err) {
+          console.warn('Firebase write error:', err);
+          showToast('Saved locally (sync pending)');
         }
-        saveToLocalStorage();
-        updateAllCounts();
-        renderFollowUps();
-        renderLeadsTable();
-        resetForm();
-      } catch (err) {
-        console.error(err);
-        showToast('Saved locally (sync failed)', true);
+      } else {
+        showToast(isEditing ? 'Entry updated' : 'Entry saved');
       }
     });
 
@@ -1379,22 +1537,24 @@
     document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
       if (!pendingDelete) return;
       const { category, id } = pendingDelete;
+      store[category] = (store[category] || []).filter((item) => item.id !== id);
+      saveToLocalStorage();
+      if (editingId === id) resetLeadForm();
+      refreshAllUI();
+
       document.getElementById('deleteModal').classList.add('hidden');
       pendingDelete = null;
 
-      try {
-        store[category] = store[category].filter((x) => x.id !== id);
-        if (rtdb) {
-          await remove(ref(rtdb, `${FIREBASE_APP_ID}/${category}/${id}`));
+      if (rtdb) {
+        try {
+          await remove(ref(rtdb, `${FIREBASE_APP_ID}/leads/${category}/${id}`));
+          showToast('Entry deleted & synced');
+        } catch (err) {
+          console.warn('Firebase delete error:', err);
+          showToast('Deleted locally');
         }
-        saveToLocalStorage();
-        updateAllCounts();
-        renderFollowUps();
-        renderLeadsTable();
+      } else {
         showToast('Entry deleted');
-      } catch (err) {
-        console.error(err);
-        showToast('Delete failed', true);
       }
     });
 
@@ -1406,135 +1566,104 @@
         showToast('No entries to export', true);
         return;
       }
+
       const headers = ['S.No', 'Name', 'Mobile', 'Profession', 'Date', 'Budget', 'Requirement', 'Follow Up Date', 'Remark'];
-      const rows = list.map((r) => [
-        r.sno, r.name, r.mobile, r.profession, r.date, r.budget, r.requirement, r.followUpDate, r.remark
-      ].map((v) => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
-      const csv = [headers.join(','), ...rows].join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const csvRows = [
+        headers.join(','),
+        ...list.map((item, idx) =>
+          [
+            item.sno || idx + 1,
+            item.name || '',
+            item.mobile || '',
+            item.profession || '',
+            item.date || '',
+            item.budget || '',
+            item.requirement || '',
+            item.followUpDate || '',
+            item.remark || ''
+          ]
+            .map((field) => `"${String(field).replace(/"/g, '""')}"`)
+            .join(',')
+        )
+      ];
+
+      const blob = new Blob([csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `${currentCategory}_leads.csv`;
+      a.download = `${currentCategory}_leads_${getLocalDateStr(0)}.csv`;
+      document.body.appendChild(a);
       a.click();
+      document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('CSV exported');
+      showToast('CSV exported successfully');
     });
 
-    // Auth Check
-    function checkAuth() {
-      if (isAuthenticated) {
-        followUpFilter = 'today';
-        loginScreen.classList.add('hidden');
-        appShell.classList.remove('hidden');
-        updateAllCounts();
-        renderFollowUps();
-        showView('dashboard');
-      } else {
-        appShell.classList.add('hidden');
-        loginScreen.classList.remove('hidden');
-      }
-    }
+    // Change Password Modal Handlers
+    const passwordModal = document.getElementById('passwordModal');
+    const changePasswordForm = document.getElementById('changePasswordForm');
+    const pwdChangeError = document.getElementById('pwdChangeError');
 
-    // Login Form Submit
-    loginForm.addEventListener('submit', (e) => {
+    document.getElementById('openPwdModalBtn').addEventListener('click', () => {
+      changePasswordForm.reset();
+      pwdChangeError.classList.add('hidden');
+      passwordModal.classList.remove('hidden');
+    });
+
+    document.getElementById('cancelPwdBtn').addEventListener('click', () => {
+      passwordModal.classList.add('hidden');
+    });
+
+    changePasswordForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const u = loginUsername.value.trim();
-      const p = loginPassword.value.trim();
-      if (u === 'admin' && p === '1234') {
-        loginError.classList.add('hidden');
-        isAuthenticated = true;
-        checkAuth();
-        showToast('Welcome back!');
-      } else {
-        loginError.classList.remove('hidden');
+      const oldPwd = document.getElementById('oldPwdInput').value;
+      const newPwd = document.getElementById('newPwdInput').value;
+      const confirmPwd = document.getElementById('confirmPwdInput').value;
+
+      if (oldPwd !== currentAdminPassword) {
+        pwdChangeError.textContent = 'Current password is incorrect.';
+        pwdChangeError.classList.remove('hidden');
+        return;
       }
-    });
+      if (newPwd.length < 4) {
+        pwdChangeError.textContent = 'New password must be at least 4 characters.';
+        pwdChangeError.classList.remove('hidden');
+        return;
+      }
+      if (newPwd !== confirmPwd) {
+        pwdChangeError.textContent = 'New password and confirm password do not match.';
+        pwdChangeError.classList.remove('hidden');
+        return;
+      }
 
-    // Toggle Password Visibility
-    togglePwdBtn.addEventListener('click', () => {
-      loginPassword.type = loginPassword.type === 'password' ? 'text' : 'password';
-    });
+      currentAdminPassword = newPwd;
+      localStorage.setItem(AUTH_PASS_KEY, newPwd);
 
-    // Logout
-    logoutBtn.addEventListener('click', () => {
-      isAuthenticated = false;
-      loginPassword.value = '';
-      checkAuth();
-    });
-
-    // Manual Sync Now Button
-    const syncNowBtn = document.getElementById('syncNowBtn');
-    const syncNowIcon = document.getElementById('syncNowIcon');
-    if (syncNowBtn) {
-      syncNowBtn.addEventListener('click', () => {
-        syncNowIcon.classList.add('animate-spin');
-        saveToLocalStorage();
-        updateAllCounts();
-        renderFollowUps();
-        if (currentCategory) renderLeadsTable();
-        if (rtdb) {
-          attachFirebaseListeners();
+      if (rtdb) {
+        try {
+          await set(ref(rtdb, `${FIREBASE_APP_ID}/settings/adminPassword`), newPwd);
+        } catch (err) {
+          console.warn('Password sync failed:', err);
         }
-        setTimeout(() => {
-          syncNowIcon.classList.remove('animate-spin');
-          showToast(isFirebaseConnected ? 'Synced live with Firebase!' : 'Synced locally (Offline backup)');
-        }, 700);
-      });
-    }
-
-    // Follow-Up Toggle Bindings
-    document.getElementById('btnFollowToday').addEventListener('click', () => {
-      followUpFilter = 'today';
-      renderFollowUps();
-    });
-    document.getElementById('btnFollowTomorrow').addEventListener('click', () => {
-      followUpFilter = 'tomorrow';
-      renderFollowUps();
-    });
-
-    // Cancel Edit & Search
-    document.getElementById('cancelEditBtn').addEventListener('click', resetForm);
-    document.getElementById('searchInput').addEventListener('input', renderLeadsTable);
-
-    // Header Home Button
-    headerHomeBtn.addEventListener('click', () => {
-      currentCategory = null;
-      showView('dashboard');
-    });
-
-    // Main Dashboard: FLAT & PLOT Cards
-    document.getElementById('btnSelectFlat').addEventListener('click', () => showView('flatSub'));
-    document.getElementById('btnSelectPlot').addEventListener('click', () => showView('plotSub'));
-
-    // Back Buttons from Sub-Menus & Entry View
-    document.getElementById('backFromFlatSub').addEventListener('click', () => showView('dashboard'));
-    document.getElementById('backFromPlotSub').addEventListener('click', () => showView('dashboard'));
-    document.getElementById('backFromEntry').addEventListener('click', () => {
-      if (currentCategory && CATEGORIES[currentCategory]?.group === 'FLAT') {
-        showView('flatSub');
-      } else if (currentCategory && CATEGORIES[currentCategory]?.group === 'PLOT') {
-        showView('plotSub');
-      } else {
-        showView('dashboard');
       }
+
+      passwordModal.classList.add('hidden');
+      showToast('Password updated successfully');
     });
 
-    // Flat Sub-Menu Cards (1 BHK, 2 BHK, 3 BHK, 4 BHK)
-    document.getElementById('btnSelect1Bhk').addEventListener('click', () => openCategory('flat_1bhk'));
-    document.getElementById('btnSelect2Bhk').addEventListener('click', () => openCategory('flat_2bhk'));
-    document.getElementById('btnSelect3Bhk').addEventListener('click', () => openCategory('flat_3bhk'));
-    document.getElementById('btnSelect4Bhk').addEventListener('click', () => openCategory('flat_4bhk'));
-
-    // Plot Sub-Menu Cards (Investment & Ready to Move)
-    document.getElementById('btnSelectInvestment').addEventListener('click', () => openCategory('plot_investment'));
-    document.getElementById('btnSelectReady').addEventListener('click', () => openCategory('plot_ready_to_move'));
-
-    // Boot
+    // ---------------- INITIALIZE APP ----------------
     loadFromLocalStorage();
-    setSyncStatus('local');
+    setSyncStatus('connecting');
     attachFirebaseListeners();
-    checkAuth();
+
+    // Auto-restore session if already logged in this tab
+    if (sessionStorage.getItem('hh_logged_in') === '1') {
+      isAuthenticated = true;
+      loginScreen.classList.add('hidden');
+      appShell.classList.remove('hidden');
+      showView(dashboardView);
+      refreshAllUI();
+    }
   </script>
 </body>
 </html>
