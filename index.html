@@ -435,35 +435,45 @@
   <!-- 2. MAIN APP SHELL -->
   <div id="appShell" class="hidden min-h-screen flex flex-col">
     <!-- Top Header -->
-    <header class="glass-header border-b border-slate-200/80 sticky top-0 z-30 shadow-xs">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        <button id="headerHomeBtn" class="flex items-center gap-2.5 text-left group">
-          <svg class="w-10 h-10 shrink-0 transition group-hover:scale-105" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="60" cy="60" r="54" fill="#FFFFFF" stroke="#FFD60A" stroke-width="7"/>
-            <circle cx="60" cy="60" r="47" fill="none" stroke="#008C3A" stroke-width="3.5"/>
-            <circle cx="40" cy="36" r="8" fill="#16A34A"/>
-            <path d="M27 52 C29 44, 42 46, 46 58 C50 70, 50 84, 41 92 C32 82, 23 68, 27 52 Z" fill="#16A34A"/>
-            <circle cx="80" cy="36" r="8" fill="#0B3B78"/>
-            <path d="M93 52 C91 44, 78 46, 74 58 C70 70, 70 84, 79 92 C88 82, 97 68, 93 52 Z" fill="#0B3B78"/>
-            <path d="M36 58 C46 69, 72 69, 84 56 C78 72, 42 74, 36 58 Z" fill="#16A34A"/>
-            <path d="M84 56 C74 68, 48 68, 36 58 C44 73, 76 73, 84 56 Z" fill="#0B3B78" opacity="0.88"/>
-          </svg>
-          <div>
-            <div class="text-sm font-black tracking-tight leading-none">
-              <span class="text-[#0B3B78]">HELPING</span> <span class="text-[#009933]">HUMAN</span>
+    <header class="sticky top-0 z-30 bg-gradient-to-r from-[#064E3B] via-[#047857] to-[#0F766E] border-b border-emerald-400/25 shadow-lg shadow-emerald-950/15 text-white">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
+        <button id="headerHomeBtn" class="flex items-center gap-2 sm:gap-2.5 text-left group shrink-0">
+          <div class="bg-white rounded-full p-0.5 shadow-md shadow-black/15">
+            <svg class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 transition group-hover:scale-105" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="60" cy="60" r="54" fill="#FFFFFF" stroke="#FFD60A" stroke-width="7"/>
+              <circle cx="60" cy="60" r="47" fill="none" stroke="#008C3A" stroke-width="3.5"/>
+              <circle cx="40" cy="36" r="8" fill="#16A34A"/>
+              <path d="M27 52 C29 44, 42 46, 46 58 C50 70, 50 84, 41 92 C32 82, 23 68, 27 52 Z" fill="#16A34A"/>
+              <circle cx="80" cy="36" r="8" fill="#0B3B78"/>
+              <path d="M93 52 C91 44, 78 46, 74 58 C70 70, 70 84, 79 92 C88 82, 97 68, 93 52 Z" fill="#0B3B78"/>
+              <path d="M36 58 C46 69, 72 69, 84 56 C78 72, 42 74, 36 58 Z" fill="#16A34A"/>
+              <path d="M84 56 C74 68, 48 68, 36 58 C44 73, 76 73, 84 56 Z" fill="#0B3B78" opacity="0.88"/>
+            </svg>
+          </div>
+          <div class="leading-none">
+            <div class="text-xs sm:text-sm font-black tracking-tight text-white">
+              HELPING <span class="text-emerald-200">HUMAN</span>
             </div>
-            <div class="text-[10px] font-bold text-slate-500 mt-0.5">Infratech Pvt. Ltd.</div>
+            <div class="text-[9px] sm:text-[10px] font-semibold text-emerald-100/80 mt-0.5">Infratech Pvt. Ltd.</div>
           </div>
         </button>
 
-        <div class="flex items-center gap-2.5 sm:gap-3">
+        <div class="flex items-center gap-1.5 sm:gap-2.5">
           <!-- Live Sync Badge -->
-          <div id="syncBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
-            <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+          <div id="syncBadge" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold bg-white/15 text-white border border-white/25 backdrop-blur-sm whitespace-nowrap">
+            <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-300 animate-pulse shrink-0"></span>
             <span id="syncText">Connecting...</span>
           </div>
 
-          <button id="logoutBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-rose-50 hover:text-rose-600 transition flex items-center gap-1.5">
+          <!-- Sync Now Button -->
+          <button id="syncNowBtn" title="Sync Now" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold bg-white text-emerald-800 hover:bg-emerald-50 active:scale-95 shadow-sm transition whitespace-nowrap">
+            <svg id="syncNowIcon" class="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span class="hidden xs:inline sm:inline">Sync Now</span>
+          </button>
+
+          <button id="logoutBtn" class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-white/10 hover:bg-rose-500/90 border border-white/20 transition flex items-center gap-1.5">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
             </svg>
@@ -1036,13 +1046,13 @@
 
     function setSyncStatus(mode = 'local') {
       if (mode === 'live') {
-        syncBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-xs';
-        syncDot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
-        syncText.textContent = 'Live Sync • Connected';
+        syncBadge.className = 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold bg-emerald-400/20 text-white border border-emerald-200/40 shadow-xs whitespace-nowrap';
+        syncDot.className = 'w-2 h-2 rounded-full bg-emerald-300 animate-pulse shrink-0';
+        syncText.textContent = 'Live Sync';
       } else {
-        syncBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200 shadow-xs';
-        syncDot.className = 'w-2 h-2 rounded-full bg-amber-500';
-        syncText.textContent = 'Offline • Local Backup';
+        syncBadge.className = 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold bg-amber-400/20 text-amber-50 border border-amber-200/40 shadow-xs whitespace-nowrap';
+        syncDot.className = 'w-2 h-2 rounded-full bg-amber-300 shrink-0';
+        syncText.textContent = 'Offline';
       }
     }
 
@@ -1453,25 +1463,25 @@
       checkAuth();
     });
 
-    // Navigation Bindings
-    headerHomeBtn.addEventListener('click', () => showView('dashboard'));
-    document.getElementById('btnSelectFlat').addEventListener('click', () => showView('flatSub'));
-    document.getElementById('btnSelectPlot').addEventListener('click', () => showView('plotSub'));
-    document.getElementById('backFromFlatSub').addEventListener('click', () => showView('dashboard'));
-    document.getElementById('backFromPlotSub').addEventListener('click', () => showView('dashboard'));
-    document.getElementById('backFromEntry').addEventListener('click', () => {
-      if (currentCategory && currentCategory.startsWith('flat_')) showView('flatSub');
-      else if (currentCategory && currentCategory.startsWith('plot_')) showView('plotSub');
-      else showView('dashboard');
-    });
-
-    // Sub-Category Bindings
-    document.getElementById('btnSelect1Bhk').addEventListener('click', () => openCategory('flat_1bhk'));
-    document.getElementById('btnSelect2Bhk').addEventListener('click', () => openCategory('flat_2bhk'));
-    document.getElementById('btnSelect3Bhk').addEventListener('click', () => openCategory('flat_3bhk'));
-    document.getElementById('btnSelect4Bhk').addEventListener('click', () => openCategory('flat_4bhk'));
-    document.getElementById('btnSelectInvestment').addEventListener('click', () => openCategory('plot_investment'));
-    document.getElementById('btnSelectReady').addEventListener('click', () => openCategory('plot_ready_to_move'));
+    // Manual Sync Now Button
+    const syncNowBtn = document.getElementById('syncNowBtn');
+    const syncNowIcon = document.getElementById('syncNowIcon');
+    if (syncNowBtn) {
+      syncNowBtn.addEventListener('click', () => {
+        syncNowIcon.classList.add('animate-spin');
+        saveToLocalStorage();
+        updateAllCounts();
+        renderFollowUps();
+        if (currentCategory) renderLeadsTable();
+        if (rtdb) {
+          attachFirebaseListeners();
+        }
+        setTimeout(() => {
+          syncNowIcon.classList.remove('animate-spin');
+          showToast(isFirebaseConnected ? 'Synced live with Firebase!' : 'Synced locally (Offline backup)');
+        }, 700);
+      });
+    }
 
     // Follow-Up Toggle Bindings
     document.getElementById('btnFollowToday').addEventListener('click', () => {
