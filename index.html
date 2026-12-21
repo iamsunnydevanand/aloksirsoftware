@@ -1497,6 +1497,39 @@
     document.getElementById('cancelEditBtn').addEventListener('click', resetForm);
     document.getElementById('searchInput').addEventListener('input', renderLeadsTable);
 
+    // Header Home Button
+    headerHomeBtn.addEventListener('click', () => {
+      currentCategory = null;
+      showView('dashboard');
+    });
+
+    // Main Dashboard: FLAT & PLOT Cards
+    document.getElementById('btnSelectFlat').addEventListener('click', () => showView('flatSub'));
+    document.getElementById('btnSelectPlot').addEventListener('click', () => showView('plotSub'));
+
+    // Back Buttons from Sub-Menus & Entry View
+    document.getElementById('backFromFlatSub').addEventListener('click', () => showView('dashboard'));
+    document.getElementById('backFromPlotSub').addEventListener('click', () => showView('dashboard'));
+    document.getElementById('backFromEntry').addEventListener('click', () => {
+      if (currentCategory && CATEGORIES[currentCategory]?.group === 'FLAT') {
+        showView('flatSub');
+      } else if (currentCategory && CATEGORIES[currentCategory]?.group === 'PLOT') {
+        showView('plotSub');
+      } else {
+        showView('dashboard');
+      }
+    });
+
+    // Flat Sub-Menu Cards (1 BHK, 2 BHK, 3 BHK, 4 BHK)
+    document.getElementById('btnSelect1Bhk').addEventListener('click', () => openCategory('flat_1bhk'));
+    document.getElementById('btnSelect2Bhk').addEventListener('click', () => openCategory('flat_2bhk'));
+    document.getElementById('btnSelect3Bhk').addEventListener('click', () => openCategory('flat_3bhk'));
+    document.getElementById('btnSelect4Bhk').addEventListener('click', () => openCategory('flat_4bhk'));
+
+    // Plot Sub-Menu Cards (Investment & Ready to Move)
+    document.getElementById('btnSelectInvestment').addEventListener('click', () => openCategory('plot_investment'));
+    document.getElementById('btnSelectReady').addEventListener('click', () => openCategory('plot_ready_to_move'));
+
     // Boot
     loadFromLocalStorage();
     setSyncStatus('local');
