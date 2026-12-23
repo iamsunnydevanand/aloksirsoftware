@@ -3,479 +3,237 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="theme-color" content="#0B3B78" />
-  <title>Helping Human Infratech Pvt. Ltd. — Lead Portal</title>
-  <!-- Tailwind CSS -->
+  <title>Helping Human — Real Estate Lead Portal</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
   <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      background:
-        radial-gradient(circle at 12% 12%, rgba(16, 185, 129, 0.14) 0%, transparent 40%),
-        radial-gradient(circle at 88% 18%, rgba(59, 130, 246, 0.14) 0%, transparent 42%),
-        radial-gradient(circle at 50% 95%, rgba(14, 116, 116, 0.12) 0%, transparent 48%),
-        #f8fafc;
-      background-size: 160% 160%;
-      animation: auroraShift 14s ease-in-out infinite alternate;
+    :root {
+      color-scheme: light;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f4f7f5;
+      color: #0f172a;
+      min-height: 100dvh;
       overflow-x: hidden;
     }
 
-    @keyframes auroraShift {
-      0% { background-position: 0% 0%; }
-      50% { background-position: 100% 40%; }
-      100% { background-position: 20% 100%; }
+    /* Prevent iOS Safari zoom on input focus */
+    input, select, textarea, button {
+      font-family: inherit;
+      touch-action: manipulation;
     }
 
-    /* Animated floating ambient blobs */
-    .ambient-orb {
-      position: fixed;
-      border-radius: 9999px;
-      filter: blur(80px);
-      opacity: 0.45;
-      pointer-events: none;
-      z-index: 0;
-      animation: orbFloat 16s ease-in-out infinite alternate;
-    }
-    .ambient-orb-1 {
-      width: 340px; height: 340px;
-      background: linear-gradient(135deg, #10b981, #0ea5e9);
-      top: -80px; left: -80px;
-    }
-    .ambient-orb-2 {
-      width: 380px; height: 380px;
-      background: linear-gradient(135deg, #3b82f6, #14b8a6);
-      bottom: -100px; right: -80px;
-      animation-delay: -6s;
-      animation-duration: 20s;
-    }
-    @keyframes orbFloat {
-      0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(45px, 35px) scale(1.12); }
-      100% { transform: translate(-25px, 50px) scale(0.95); }
+    @media (max-width: 768px) {
+      input, select, textarea {
+        font-size: 16px !important;
+        min-height: 46px;
+      }
     }
 
-    /* Keep app content above orbs */
-    #loginScreen, #appShell {
-      position: relative;
-      z-index: 10;
+    /* Safe Area Support for notched phones */
+    .safe-top {
+      padding-top: env(safe-area-inset-top, 0px);
     }
-    #toast, #deleteModal, #passwordModal {
-      z-index: 50;
-    }
-
-    /* Smooth elastic view transitions */
-    .fade-in {
-      animation: elasticIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    @keyframes elasticIn {
-      0% { opacity: 0; transform: translateY(16px) scale(0.985); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
+    .safe-bottom {
+      padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
     }
 
-    /* Premium floating hover card with spotlight sheen */
-    .premium-card {
+    /* Smooth Touch Scrolling for tables */
+    .table-scroll {
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Luxury Banner Animated Gradient */
+    @keyframes bannerFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .premium-banner {
+      background: linear-gradient(125deg, #064e3b, #065f46, #047857, #0f766e, #064e3b);
+      background-size: 300% 300%;
+      animation: bannerFlow 10s ease infinite;
       position: relative;
       overflow: hidden;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.25s ease;
     }
-    .premium-card::before {
+
+    .premium-banner::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(120deg, transparent 20%, rgba(255,255,255,0.65) 50%, transparent 80%);
-      transform: translateX(-120%);
-      transition: transform 0.75s ease;
+      background: radial-gradient(circle at 85% 20%, rgba(110, 231, 183, 0.22), transparent 50%);
       pointer-events: none;
     }
-    .premium-card:hover::before {
-      transform: translateX(120%);
-    }
-    .premium-card:hover {
-      transform: translateY(-8px) scale(1.015);
-      box-shadow: 0 28px 50px -18px rgba(15, 23, 42, 0.20), 0 0 0 1px rgba(16, 185, 129, 0.15);
-    }
-    .premium-card:active {
-      transform: translateY(-2px) scale(0.985);
-    }
 
-    /* Animated icon bounce inside cards */
-    .premium-card:hover svg {
-      animation: iconBounce 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
-    }
-    @keyframes iconBounce {
-      0%, 100% { transform: scale(1) rotate(0deg); }
-      35% { transform: scale(1.16) rotate(-6deg); }
-      70% { transform: scale(1.08) rotate(4deg); }
-    }
-
-    /* Subtle ambient floating + glow animation for logo emblem */
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) rotate(0deg); filter: drop-shadow(0 8px 16px rgba(16, 185, 129, 0.22)); }
-      50% { transform: translateY(-7px) rotate(1.5deg); filter: drop-shadow(0 16px 24px rgba(11, 59, 120, 0.26)); }
-    }
-    .float-slow {
-      animation: floatSlow 3.8s ease-in-out infinite;
-    }
-
-    /* Button shimmer + glow pulse */
-    .btn-shimmer {
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.2s ease, box-shadow 0.25s ease;
-    }
-    .btn-shimmer::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 60%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
-      transform: skewX(-20deg);
-      animation: autoShimmer 3.2s infinite;
-    }
-    @keyframes autoShimmer {
-      0% { left: -100%; }
-      40%, 100% { left: 160%; }
-    }
-    .btn-shimmer:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 28px -8px rgba(14, 116, 116, 0.45);
-    }
-
-    /* Animated gradient header bar for Follow-Up panel */
-    .animated-gradient-bar {
-      background: linear-gradient(270deg, #0f172a, #1e3a8a, #0f766e, #0f172a);
-      background-size: 300% 300%;
-      animation: gradientFlow 10s ease infinite;
-    }
-    @keyframes gradientFlow {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    /* Table row smooth hover & entrance */
-    @keyframes rowFade {
-      from { opacity: 0; transform: translateX(-8px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-    tbody tr {
-      animation: rowFade 0.28s ease-out both;
-      transition: background-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    tbody tr:hover {
-      box-shadow: inset 3px 0 0 #10b981;
-    }
-
-    /* Glassmorphism header */
-    .glass-header {
-      background: rgba(255, 255, 255, 0.82);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-    }
-
-    /* Unique rotating luxury sheen on Executive Welcome Banner */
-    .hero-luxury {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(125deg, #072A57, #0B3B78, #0E7474, #007F3F, #0B3B78);
-      background-size: 300% 300%;
-      animation: heroGradientWave 12s ease infinite;
-    }
-    .hero-luxury::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, transparent 55%);
-      animation: heroOrbSweep 9s ease-in-out infinite alternate;
-      pointer-events: none;
-    }
-    @keyframes heroGradientWave {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-    @keyframes heroOrbSweep {
-      0% { transform: translate(-18%, -12%) scale(0.9); }
-      100% { transform: translate(18%, 16%) scale(1.15); }
-    }
-
-    /* Smooth KPI card lift + subtle top glow line */
+    /* Premium KPI Card Hover Lift */
     .kpi-card {
       position: relative;
       overflow: hidden;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
     }
+
     .kpi-card::after {
       content: '';
       position: absolute;
       left: 0;
+      right: 0;
       bottom: 0;
-      width: 100%;
       height: 3px;
-      background: linear-gradient(90deg, #0B3B78, #0E7474, #10b981);
+      background: linear-gradient(90deg, #10b981, #0d9488, #34d399);
       transform: scaleX(0);
       transform-origin: left;
-      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .kpi-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 20px 35px -15px rgba(15, 23, 42, 0.16);
-    }
-    .kpi-card:hover::after {
-      transform: scaleX(1);
+      transition: transform 0.3s ease;
     }
 
-    /* Custom subtle scrollbar for tables */
-    .custom-scroll {
-      -webkit-overflow-scrolling: touch;
-    }
-    .custom-scroll::-webkit-scrollbar {
-      height: 8px;
-      width: 8px;
-    }
-    .custom-scroll::-webkit-scrollbar-track {
-      background: #f1f5f9;
-      border-radius: 9999px;
-    }
-    .custom-scroll::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
-    }
-    .custom-scroll::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
-    }
-
-    /* Mobile, iPhone & Android Friendly Improvements */
-    button, a, input {
-      touch-action: manipulation;
-      -webkit-tap-highlight-color: transparent;
-    }
-    @media (max-width: 640px) {
-      /* Prevent iPhone Safari auto-zoom on input focus */
-      input[type="text"],
-      input[type="tel"],
-      input[type="password"],
-      input[type="date"] {
-        font-size: 16px !important;
-        min-height: 46px;
-      }
-      /* Fix Android Chrome heavy blur lag & sticky glitches */
-      .glass-header {
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-        background: rgba(255, 255, 255, 0.96);
-      }
-      .ambient-orb {
-        display: none;
-      }
-      /* Disable hover lift jitter on touch screens */
-      .premium-card:hover,
+    @media (hover: hover) and (pointer: fine) {
       .kpi-card:hover {
-        transform: none;
+        transform: translateY(-4px);
+        box-shadow: 0 14px 30px -10px rgba(6, 78, 59, 0.16);
+        border-color: #6ee7b7;
       }
-      body {
-        background-attachment: scroll;
-        padding-bottom: env(safe-area-inset-bottom);
+      .kpi-card:hover::after {
+        transform: scaleX(1);
       }
     }
-    /* Android dynamic viewport height fix */
-    .min-h-screen {
-      min-height: 100vh;
-      min-height: 100dvh;
+
+    /* Clean view transition */
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .view-enter {
+      animation: fadeSlideIn 0.25s ease-out forwards;
+    }
+
+    /* Live sync dot pulse */
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    .pulse-dot {
+      animation: pulseDot 1.8s ease-in-out infinite;
     }
   </style>
 </head>
-<body class="text-slate-800 min-h-screen flex flex-col">
+<body class="antialiased">
 
-  <!-- Animated Ambient Background Orbs -->
-  <div class="ambient-orb ambient-orb-1"></div>
-  <div class="ambient-orb ambient-orb-2"></div>
-
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-5 py-3 rounded-2xl bg-slate-900 text-white text-sm font-medium shadow-xl flex items-center gap-2.5 fade-in">
-    <span id="toastDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-    <span id="toastMsg">Saved successfully</span>
-  </div>
-
-  <!-- Custom Delete Confirmation Modal -->
-  <div id="deleteModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 fade-in">
-      <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mb-4">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-        </svg>
-      </div>
-      <h3 class="text-lg font-bold text-slate-900">Delete Entry?</h3>
-      <p class="text-sm text-slate-500 mt-1">Are you sure you want to remove this lead? This action cannot be undone.</p>
-      <div class="flex items-center justify-end gap-3 mt-6">
-        <button id="cancelDeleteBtn" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">Cancel</button>
-        <button id="confirmDeleteBtn" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 transition">Delete</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Change Password Modal -->
-  <div id="passwordModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 fade-in">
-      <div class="flex items-center gap-3 mb-4">
-        <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-          </svg>
-        </div>
-        <div>
-          <h3 class="text-lg font-bold text-slate-900 leading-tight">Change Password</h3>
-          <p class="text-xs text-slate-500">Update your admin login password</p>
-        </div>
-      </div>
-
-      <form id="changePasswordForm" class="space-y-3.5">
-        <div>
-          <label for="oldPwdInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Current Password</label>
-          <input type="password" id="oldPwdInput" required placeholder="Enter current password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-emerald-600 outline-none text-sm transition" />
-        </div>
-        <div>
-          <label for="newPwdInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">New Password</label>
-          <input type="password" id="newPwdInput" required minlength="4" placeholder="Minimum 4 characters" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-emerald-600 outline-none text-sm transition" />
-        </div>
-        <div>
-          <label for="confirmPwdInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Confirm New Password</label>
-          <input type="password" id="confirmPwdInput" required minlength="4" placeholder="Re-enter new password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-emerald-600 outline-none text-sm transition" />
-        </div>
-
-        <p id="pwdChangeError" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
-
-        <div class="flex items-center justify-end gap-2.5 pt-2">
-          <button type="button" id="cancelPwdBtn" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">Cancel</button>
-          <button type="submit" class="px-4 py-2 rounded-xl text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition">Update Password</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- 1. LOGIN SCREEN -->
-  <section id="loginScreen" class="min-h-screen flex items-center justify-center p-4 sm:p-6">
-    <div class="w-full max-w-md bg-white/95 backdrop-blur-sm rounded-3xl shadow-2xl border border-slate-200/80 p-6 sm:p-8 fade-in">
+  <!-- ==================== LOGIN SCREEN ==================== -->
+  <section id="loginScreen" class="min-h-[100dvh] flex items-center justify-center p-4 bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-950">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-emerald-100 overflow-hidden view-enter">
       <!-- Brand Header -->
-      <div class="flex flex-col items-center text-center mb-7">
-        <div class="float-slow bg-white rounded-full p-1 shadow-lg border border-slate-100 mb-4">
-          <svg class="w-16 h-16" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="60" cy="60" r="54" fill="#FFFFFF" stroke="#FFD60A" stroke-width="7"/>
-            <circle cx="60" cy="60" r="47" fill="none" stroke="#008C3A" stroke-width="3.5"/>
-            <circle cx="40" cy="36" r="8" fill="#16A34A"/>
-            <path d="M27 52 C29 44, 42 46, 46 58 C50 70, 50 84, 41 92 C32 82, 23 68, 27 52 Z" fill="#16A34A"/>
-            <circle cx="80" cy="36" r="8" fill="#0B3B78"/>
-            <path d="M93 52 C91 44, 78 46, 74 58 C70 70, 70 84, 79 92 C88 82, 97 68, 93 52 Z" fill="#0B3B78"/>
-            <path d="M36 58 C46 69, 72 69, 84 56 C78 72, 42 74, 36 58 Z" fill="#16A34A"/>
-            <path d="M84 56 C74 68, 48 68, 36 58 C44 73, 76 73, 84 56 Z" fill="#0B3B78" opacity="0.88"/>
+      <div class="premium-banner px-6 py-7 text-center text-white">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/15 border border-white/25 mb-3 shadow-inner">
+          <svg class="w-8 h-8 text-emerald-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V20a1 1 0 001 1h4.5v-5.5h3V21H18a1 1 0 001-1V9.5"/>
           </svg>
         </div>
-        <h1 class="text-xl sm:text-2xl font-black tracking-tight text-slate-900">
-          HELPING <span class="text-emerald-600">HUMAN</span>
-        </h1>
-        <p class="text-xs font-semibold text-slate-500 mt-0.5">Infratech Pvt. Ltd. • Lead Management Portal</p>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">HELPING HUMAN</h1>
+        <p class="text-emerald-100/90 text-xs sm:text-sm mt-1 font-medium">Real Estate Lead Management Portal</p>
       </div>
 
-      <form id="loginForm" class="space-y-4">
+      <!-- Login Form -->
+      <form id="loginForm" class="p-6 sm:p-8 space-y-4">
         <div>
-          <label for="loginUsername" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Username</label>
-          <input type="text" id="loginUsername" required autocomplete="username" placeholder="Enter username" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/15 outline-none text-sm font-medium transition" />
+          <label for="loginUsername" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Username</label>
+          <input id="loginUsername" type="text" required autocomplete="username" placeholder="Enter your username"
+            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition" />
         </div>
 
         <div>
-          <label for="loginPassword" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Password</label>
+          <label for="loginPassword" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Password</label>
           <div class="relative">
-            <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Enter password" class="w-full pl-4 pr-11 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/15 outline-none text-sm font-medium transition" />
-            <button type="button" id="togglePwdBtn" title="Show/Hide Password" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 transition p-1">
+            <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Enter your password"
+              class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 pr-12 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition" />
+            <button id="togglePwdBtn" type="button" aria-label="Toggle Password"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-emerald-700 p-1.5">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                <circle cx="12" cy="12" r="3"/>
               </svg>
             </button>
           </div>
         </div>
 
-        <p id="loginError" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2.5">
-          Invalid username or password. Please try again.
-        </p>
+        <p id="loginError" class="hidden text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2.5"></p>
 
-        <button type="submit" class="btn-shimmer w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#064E3B] via-[#047857] to-[#0F766E] text-white font-bold text-xs sm:text-sm whitespace-nowrap shadow-lg shadow-emerald-900/20">
+        <button type="submit"
+          class="w-full rounded-xl bg-gradient-to-r from-emerald-700 to-teal-700 hover:from-emerald-800 hover:to-teal-800 active:scale-[0.99] text-white font-semibold py-3.5 px-3 shadow-lg shadow-emerald-900/20 transition whitespace-nowrap text-[11.5px] sm:text-sm tracking-tight">
           Login to Senior Associate Manager Panel
         </button>
-      </form>
 
-      <p class="text-center text-[11px] font-semibold text-slate-400 mt-6">
-        Authorized Personnel Only • Secure Access
-      </p>
+        <p class="text-center text-[11px] font-medium text-slate-400 pt-2">
+          Authorized Personnel Only &bull; Secure Office Portal
+        </p>
+      </form>
     </div>
   </section>
 
-  <!-- 2. MAIN APP SHELL -->
-  <div id="appShell" class="hidden min-h-screen flex flex-col">
-    <!-- Top Header -->
-    <header class="sticky top-0 z-30 bg-gradient-to-r from-[#064E3B] via-[#047857] to-[#0F766E] border-b border-emerald-400/25 shadow-lg shadow-emerald-950/15 text-white">
-      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
-        <button id="headerHomeBtn" class="flex items-center gap-2 sm:gap-2.5 text-left group shrink-0">
-          <div class="bg-white rounded-full p-0.5 shadow-md shadow-black/15">
-            <svg class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 transition group-hover:scale-105" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="60" cy="60" r="54" fill="#FFFFFF" stroke="#FFD60A" stroke-width="7"/>
-              <circle cx="60" cy="60" r="47" fill="none" stroke="#008C3A" stroke-width="3.5"/>
-              <circle cx="40" cy="36" r="8" fill="#16A34A"/>
-              <path d="M27 52 C29 44, 42 46, 46 58 C50 70, 50 84, 41 92 C32 82, 23 68, 27 52 Z" fill="#16A34A"/>
-              <circle cx="80" cy="36" r="8" fill="#0B3B78"/>
-              <path d="M93 52 C91 44, 78 46, 74 58 C70 70, 70 84, 79 92 C88 82, 97 68, 93 52 Z" fill="#0B3B78"/>
-              <path d="M36 58 C46 69, 72 69, 84 56 C78 72, 42 74, 36 58 Z" fill="#16A34A"/>
-              <path d="M84 56 C74 68, 48 68, 36 58 C44 73, 76 73, 84 56 Z" fill="#0B3B78" opacity="0.88"/>
+  <!-- ==================== MAIN APP SHELL ==================== -->
+  <div id="appShell" class="hidden min-h-[100dvh] flex flex-col">
+
+    <!-- Green Top Navigation Bar -->
+    <header class="sticky top-0 z-30 safe-top bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-700 text-white shadow-lg border-b border-emerald-600/40">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2.5">
+        <!-- Brand / Home Button -->
+        <button id="headerHomeBtn" type="button" class="flex items-center gap-2.5 text-left group shrink-0">
+          <div class="w-9 h-9 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center group-hover:bg-white/25 transition shrink-0">
+            <svg class="w-5 h-5 text-emerald-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V20a1 1 0 001 1h4.5v-5.5h3V21H18a1 1 0 001-1V9.5"/>
             </svg>
           </div>
-          <div class="leading-none">
-            <div class="text-xs sm:text-sm font-black tracking-tight text-white">
-              HELPING <span class="text-emerald-200">HUMAN</span>
-            </div>
-            <div class="text-[9px] sm:text-[10px] font-semibold text-emerald-100/80 mt-0.5">Infratech Pvt. Ltd.</div>
+          <div class="leading-tight">
+            <div class="font-extrabold text-sm sm:text-base tracking-tight whitespace-nowrap">HELPING HUMAN</div>
+            <div class="text-[10px] sm:text-[11px] text-emerald-100/90 font-medium whitespace-nowrap">Senior Associate Panel</div>
           </div>
         </button>
 
-        <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <!-- Right Controls -->
+        <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
           <!-- Live Sync Badge -->
-          <div id="syncBadge" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold bg-white/15 text-white border border-white/25 backdrop-blur-sm whitespace-nowrap">
-            <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-300 animate-pulse shrink-0"></span>
+          <div id="syncBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/15 border border-white/25 text-[11px] font-semibold whitespace-nowrap">
+            <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-300 pulse-dot"></span>
             <span id="syncText">Connecting...</span>
           </div>
 
           <!-- Sync Now Button -->
-          <button id="syncNowBtn" title="Sync Now" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold bg-white text-emerald-800 hover:bg-emerald-50 active:scale-95 shadow-sm transition whitespace-nowrap">
-            <svg id="syncNowIcon" class="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          <button id="syncNowBtn" type="button"
+            class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-white text-emerald-900 hover:bg-emerald-50 font-semibold text-xs shadow-sm transition whitespace-nowrap">
+            <svg id="syncIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.64 18.36A9 9 0 0019 12m-1.64-6.36A9 9 0 005 12"/>
             </svg>
-            <span class="hidden xs:inline sm:inline">Sync Now</span>
+            <span class="hidden sm:inline">Sync Now</span>
+            <span class="sm:hidden">Sync</span>
           </button>
 
-          <button id="openPwdModalBtn" title="Change Password" class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/20 transition flex items-center gap-1.5">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          <!-- Change Password Button -->
+          <button id="openPwdModalBtn" type="button" title="Change Password"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-900/40 hover:bg-emerald-900/60 border border-white/20 text-white font-semibold text-xs transition whitespace-nowrap">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
             </svg>
-            <span class="hidden md:inline">Password</span>
+            <span class="hidden sm:inline">Password</span>
           </button>
 
-          <button id="logoutBtn" class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-white/10 hover:bg-rose-500/90 border border-white/20 transition flex items-center gap-1.5">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          <!-- Logout Button -->
+          <button id="logoutBtn" type="button" title="Logout"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-rose-500/90 hover:bg-rose-600 text-white font-semibold text-xs shadow-sm transition whitespace-nowrap">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2h5a2 2 0 012 2v1"/>
             </svg>
             <span class="hidden sm:inline">Logout</span>
           </button>
@@ -483,528 +241,389 @@
       </div>
     </header>
 
-    <!-- Main Container -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-6 safe-bottom space-y-6">
 
-      <!-- VIEW A: MAIN DASHBOARD (Follow-Ups + FLAT / PLOT) -->
-      <section id="dashboardView" class="space-y-8 fade-in">
-        <!-- Executive Welcome Banner -->
-        <div class="hero-luxury max-w-5xl mx-auto rounded-3xl p-6 sm:p-8 text-white shadow-2xl shadow-teal-950/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4 stagger-1">
-          <div class="relative z-10">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold uppercase tracking-wider backdrop-blur-sm border border-white/20">
-              <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
-              Senior Associate Manager Panel
-            </span>
-            <h1 class="text-2xl sm:text-3xl font-black tracking-tight mt-2.5">Welcome back, Admin</h1>
-            <p class="text-xs sm:text-sm text-white/85 mt-1">Manage all Flat & Plot leads, track follow-ups, and close deals faster.</p>
-          </div>
-          <div class="relative z-10 hidden sm:flex items-center justify-center w-14 h-14 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md">
-            <svg class="w-7 h-7 text-emerald-200 animate-pulse" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-            </svg>
-          </div>
-        </div>
-
-        <!-- 4 Live KPI Stat Cards -->
-        <div class="max-w-5xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-4 stagger-1">
-          <div class="kpi-card bg-white/95 backdrop-blur-sm rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs flex items-center justify-between">
+      <!-- ==================== DASHBOARD VIEW ==================== -->
+      <div id="dashboardView" class="space-y-6 view-enter">
+        <!-- Welcome Banner (No +Flat / +Plot buttons as requested) -->
+        <div class="premium-banner rounded-3xl p-6 sm:p-8 text-white shadow-xl">
+          <div class="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Leads</p>
-              <p id="kpiTotalLeads" class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">0</p>
+              <p class="text-emerald-200 text-xs font-semibold uppercase tracking-widest mb-1">Welcome Back</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Lead Management Dashboard</h2>
+              <p class="text-emerald-100/90 text-sm mt-1.5 max-w-xl">
+                Track flats, plots, client budgets, and daily follow-ups in real time across your team.
+              </p>
             </div>
-            <div class="w-11 h-11 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg>
-            </div>
-          </div>
-
-          <div class="kpi-card bg-white/95 backdrop-blur-sm rounded-2xl p-4 sm:p-5 border border-blue-100 shadow-xs flex items-center justify-between">
-            <div>
-              <p class="text-[11px] font-bold uppercase tracking-wider text-blue-500">Flat Leads</p>
-              <p id="kpiFlatLeads" class="text-2xl sm:text-3xl font-black text-blue-700 mt-1">0</p>
-            </div>
-            <div class="w-11 h-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5" />
-              </svg>
-            </div>
-          </div>
-
-          <div class="kpi-card bg-white/95 backdrop-blur-sm rounded-2xl p-4 sm:p-5 border border-emerald-100 shadow-xs flex items-center justify-between">
-            <div>
-              <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-500">Plot Leads</p>
-              <p id="kpiPlotLeads" class="text-2xl sm:text-3xl font-black text-emerald-700 mt-1">0</p>
-            </div>
-            <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
-              </svg>
-            </div>
-          </div>
-
-          <div class="kpi-card bg-white/95 backdrop-blur-sm rounded-2xl p-4 sm:p-5 border border-amber-100 shadow-xs flex items-center justify-between">
-            <div>
-              <p class="text-[11px] font-bold uppercase tracking-wider text-amber-500">Today's Calls</p>
-              <p id="kpiTodayCalls" class="text-2xl sm:text-3xl font-black text-amber-600 mt-1">0</p>
-            </div>
-            <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-            </div>
-          </div>
-        </div>
-
-        <!-- Follow-Up Reminders Dashboard Panel -->
-        <div class="max-w-5xl mx-auto bg-white/95 backdrop-blur-sm rounded-3xl border border-slate-200/80 shadow-lg shadow-slate-900/5 overflow-hidden stagger-1">
-          <div class="px-5 sm:px-6 py-4 animated-gradient-bar text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h2 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
-                <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button id="exportAllCsvBtn" type="button"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-emerald-900 hover:bg-emerald-50 font-bold text-xs sm:text-sm shadow-md transition whitespace-nowrap">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/>
                 </svg>
-                Follow-Up Reminders
-              </h2>
-              <p id="followUpSubtitle" class="text-xs text-slate-300 mt-0.5">Showing all follow-ups scheduled for Today</p>
-            </div>
-
-            <!-- Today / Tomorrow Toggle Buttons -->
-            <div class="flex items-center gap-2 bg-white/10 p-1 rounded-2xl">
-              <button id="btnFollowToday" class="px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 bg-white text-slate-900 shadow-sm">
-                Today
-                <span id="todayFollowCount" class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-700">0</span>
+                Export All Data
               </button>
-              <button id="btnFollowTomorrow" class="px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 text-white/80 hover:text-white">
-                Tomorrow
-                <span id="tomorrowFollowCount" class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-white/20 text-white">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary Category Cards: FLAT & PLOT -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+          <!-- FLAT Card -->
+          <button id="cardFlat" type="button"
+            class="kpi-card text-left bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center shrink-0">
+                <svg class="w-7 h-7 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9h1M9 13h1M9 17h1M14 13h1M14 17h1"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-extrabold text-slate-900">FLAT</h3>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">1 BHK, 2 BHK, 3 BHK & 4 BHK</p>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <span id="flatTotalBadge" class="inline-flex items-center px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">0 Leads</span>
+              <div class="text-xs text-emerald-700 font-semibold mt-1.5">Open &rarr;</div>
+            </div>
+          </button>
+
+          <!-- PLOT Card -->
+          <button id="cardPlot" type="button"
+            class="kpi-card text-left bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-teal-50 border border-teal-100 flex items-center justify-center shrink-0">
+                <svg class="w-7 h-7 text-teal-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-extrabold text-slate-900">PLOT</h3>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Investment & Ready to Move</p>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <span id="plotTotalBadge" class="inline-flex items-center px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold">0 Leads</span>
+              <div class="text-xs text-teal-700 font-semibold mt-1.5">Open &rarr;</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Follow-Ups & All Leads Panel -->
+        <section class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="p-4 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-extrabold text-slate-900">Follow-Ups & Leads Overview</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Switch between all leads, today's calls, and tomorrow's schedule</p>
+            </div>
+            <!-- Show All Leads placed to the LEFT of Today -->
+            <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-2xl w-fit flex-wrap">
+              <button id="btnShowAllLeads" type="button"
+                class="px-3.5 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap">
+                Show All Leads <span id="allCountBadge" class="ml-1 px-1.5 py-0.5 rounded-full bg-white/30 text-[10px]">0</span>
+              </button>
+              <button id="btnTodayFollowUps" type="button"
+                class="px-3.5 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap">
+                Today <span id="todayCountBadge" class="ml-1 px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px]">0</span>
+              </button>
+              <button id="btnTomorrowFollowUps" type="button"
+                class="px-3.5 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap">
+                Tomorrow <span id="tomorrowCountBadge" class="ml-1 px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px]">0</span>
               </button>
             </div>
           </div>
 
-          <!-- Follow-Up Table -->
-          <div class="overflow-x-auto custom-scroll">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                  <th class="px-5 py-3">Category</th>
-                  <th class="px-4 py-3">Client Name</th>
-                  <th class="px-4 py-3">Mobile</th>
-                  <th class="px-4 py-3">Budget</th>
-                  <th class="px-4 py-3">Remark</th>
-                  <th class="px-5 py-3 text-right">Action</th>
+          <div class="overflow-x-auto table-scroll">
+            <table class="w-full text-left border-collapse min-w-[680px]">
+              <thead class="bg-slate-50 text-slate-500 text-[11px] uppercase tracking-wider font-semibold">
+                <tr>
+                  <th class="px-5 py-3.5">Category</th>
+                  <th class="px-5 py-3.5">Client Name</th>
+                  <th class="px-5 py-3.5">Mobile</th>
+                  <th class="px-5 py-3.5">Budget</th>
+                  <th class="px-5 py-3.5">Follow-Up</th>
+                  <th class="px-5 py-3.5">Remark</th>
+                  <th class="px-5 py-3.5 text-right">Action</th>
                 </tr>
               </thead>
               <tbody id="followUpTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
             </table>
           </div>
-          <div id="followUpEmpty" class="hidden py-10 px-4 text-center">
-            <p class="text-sm font-semibold text-slate-500">No follow-ups scheduled for this date.</p>
+          <div id="followUpEmpty" class="hidden p-10 text-center text-slate-400 text-sm font-medium">
+            No leads found for this filter.
           </div>
+        </section>
+      </div>
+
+      <!-- ==================== FLAT SUB-MENU VIEW ==================== -->
+      <div id="flatMenuView" class="hidden space-y-5 view-enter">
+        <div class="flex items-center justify-between gap-3">
+          <button id="backFromFlatBtn" type="button"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 hover:border-emerald-300 text-slate-700 font-semibold text-sm shadow-sm transition">
+            &larr; Back to Dashboard
+          </button>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-100 px-3 py-1.5 rounded-full">FLAT Categories</span>
         </div>
 
-        <!-- Category Selection Cards -->
-        <div class="text-center max-w-2xl mx-auto">
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Select Property Category</h2>
-          <p class="text-sm text-slate-500 mt-1.5">Choose FLAT or PLOT to add new entries or manage existing leads.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-          <!-- FLAT CARD -->
-          <button
-            id="btnSelectFlat"
-            class="premium-card stagger-2 group relative overflow-hidden text-left bg-white rounded-3xl p-8 sm:p-10 border-2 border-slate-200/80 hover:border-blue-600 shadow-sm"
-          >
-            <div class="flex items-start justify-between">
-              <div class="w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-                </svg>
-              </div>
-              <span id="flatTotalBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-blue-50 text-blue-700 border border-blue-200">0 Leads</span>
-            </div>
-            <h3 class="text-2xl font-black text-slate-900 mt-6 group-hover:text-blue-700 transition">FLAT</h3>
-            <p class="text-sm text-slate-500 mt-1.5">1 BHK, 2 BHK, 3 BHK & 4 BHK apartment leads.</p>
-            <div class="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-blue-600">
-              Open Categories
-              <svg class="w-4 h-4 transition group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <button data-category="flat_1bhk" type="button" class="category-card kpi-card bg-white rounded-3xl p-6 border border-slate-200 shadow-sm text-left">
+            <div class="text-xs font-bold text-emerald-600 uppercase tracking-wider">Apartment</div>
+            <h3 class="text-2xl font-extrabold text-slate-900 mt-1">1 BHK</h3>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="text-xs text-slate-500 font-medium">Total Leads</span>
+              <span id="badge_flat_1bhk" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">0</span>
             </div>
           </button>
 
-          <!-- PLOT CARD -->
-          <button
-            id="btnSelectPlot"
-            class="premium-card stagger-3 group relative overflow-hidden text-left bg-white rounded-3xl p-8 sm:p-10 border-2 border-slate-200/80 hover:border-emerald-600 shadow-sm"
-          >
-            <div class="flex items-start justify-between">
-              <div class="w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
-                </svg>
-              </div>
-              <span id="plotTotalBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">0 Leads</span>
+          <button data-category="flat_2bhk" type="button" class="category-card kpi-card bg-white rounded-3xl p-6 border border-slate-200 shadow-sm text-left">
+            <div class="text-xs font-bold text-emerald-600 uppercase tracking-wider">Apartment</div>
+            <h3 class="text-2xl font-extrabold text-slate-900 mt-1">2 BHK</h3>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="text-xs text-slate-500 font-medium">Total Leads</span>
+              <span id="badge_flat_2bhk" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">0</span>
             </div>
-            <h3 class="text-2xl font-black text-slate-900 mt-6 group-hover:text-emerald-700 transition">PLOT</h3>
-            <p class="text-sm text-slate-500 mt-1.5">Investment & Ready to Move plot inquiries.</p>
-            <div class="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-emerald-600">
-              Open Sub-Categories
-              <svg class="w-4 h-4 transition group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
+          </button>
+
+          <button data-category="flat_3bhk" type="button" class="category-card kpi-card bg-white rounded-3xl p-6 border border-slate-200 shadow-sm text-left">
+            <div class="text-xs font-bold text-emerald-600 uppercase tracking-wider">Apartment</div>
+            <h3 class="text-2xl font-extrabold text-slate-900 mt-1">3 BHK</h3>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="text-xs text-slate-500 font-medium">Total Leads</span>
+              <span id="badge_flat_3bhk" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">0</span>
+            </div>
+          </button>
+
+          <button data-category="flat_4bhk" type="button" class="category-card kpi-card bg-white rounded-3xl p-6 border border-slate-200 shadow-sm text-left">
+            <div class="text-xs font-bold text-emerald-600 uppercase tracking-wider">Luxury Apartment</div>
+            <h3 class="text-2xl font-extrabold text-slate-900 mt-1">4 BHK</h3>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="text-xs text-slate-500 font-medium">Total Leads</span>
+              <span id="badge_flat_4bhk" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">0</span>
             </div>
           </button>
         </div>
-      </section>
+      </div>
 
-      <!-- VIEW B: FLAT SUB-MENU (1/2/3/4 BHK) -->
-      <section id="flatSubView" class="hidden space-y-6 fade-in">
-        <div class="max-w-5xl mx-auto flex items-center justify-between">
-          <button id="backFromFlatSub" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50 shadow-xs transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-            </svg>
-            Back to Dashboard
+      <!-- ==================== PLOT SUB-MENU VIEW ==================== -->
+      <div id="plotMenuView" class="hidden space-y-5 view-enter">
+        <div class="flex items-center justify-between gap-3">
+          <button id="backFromPlotBtn" type="button"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 hover:border-teal-300 text-slate-700 font-semibold text-sm shadow-sm transition">
+            &larr; Back to Dashboard
           </button>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 border border-teal-100 px-3 py-1.5 rounded-full">PLOT Categories</span>
         </div>
 
-        <div class="text-center max-w-2xl mx-auto">
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Select Flat Type</h2>
-          <p class="text-sm text-slate-500 mt-1">Choose a BHK category to view or add entries.</p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-5xl mx-auto">
-          <!-- 1 BHK CARD -->
-          <button
-            id="btnSelect1Bhk"
-            class="premium-card stagger-1 group relative overflow-hidden text-left bg-white rounded-3xl p-6 sm:p-7 border-2 border-slate-200/80 hover:border-blue-600 shadow-sm"
-          >
-            <div class="flex items-start justify-between">
-              <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 font-black text-lg flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition">1</div>
-              <span id="badge_flat_1bhk" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-blue-50 text-blue-700">0</span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <button data-category="plot_investment" type="button" class="category-card kpi-card bg-white rounded-3xl p-6 border border-slate-200 shadow-sm text-left">
+            <div class="text-xs font-bold text-teal-600 uppercase tracking-wider">Land / Plot</div>
+            <h3 class="text-2xl font-extrabold text-slate-900 mt-1">Investment Plot</h3>
+            <p class="text-xs text-slate-500 mt-1">Long-term growth & resale plots</p>
+            <div class="mt-5 flex items-center justify-between">
+              <span class="text-xs text-slate-500 font-medium">Saved Entries</span>
+              <span id="badge_plot_investment" class="px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold">0 Leads</span>
             </div>
-            <h3 class="text-xl font-black text-slate-900 mt-5">1 BHK</h3>
-            <p class="text-xs text-slate-500 mt-1">Compact apartment leads</p>
           </button>
 
-          <!-- 2 BHK CARD -->
-          <button
-            id="btnSelect2Bhk"
-            class="premium-card stagger-2 group relative overflow-hidden text-left bg-white rounded-3xl p-6 sm:p-7 border-2 border-slate-200/80 hover:border-indigo-600 shadow-sm"
-          >
-            <div class="flex items-start justify-between">
-              <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 font-black text-lg flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition">2</div>
-              <span id="badge_flat_2bhk" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-indigo-50 text-indigo-700">0</span>
+          <button data-category="plot_ready" type="button" class="category-card kpi-card bg-white rounded-3xl p-6 border border-slate-200 shadow-sm text-left">
+            <div class="text-xs font-bold text-teal-600 uppercase tracking-wider">Land / Plot</div>
+            <h3 class="text-2xl font-extrabold text-slate-900 mt-1">Ready to Move Plot</h3>
+            <p class="text-xs text-slate-500 mt-1">Immediate registry & possession plots</p>
+            <div class="mt-5 flex items-center justify-between">
+              <span class="text-xs text-slate-500 font-medium">Saved Entries</span>
+              <span id="badge_plot_ready" class="px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold">0 Leads</span>
             </div>
-            <h3 class="text-xl font-black text-slate-900 mt-5">2 BHK</h3>
-            <p class="text-xs text-slate-500 mt-1">Standard family flat leads</p>
-          </button>
-
-          <!-- 3 BHK CARD -->
-          <button
-            id="btnSelect3Bhk"
-            class="premium-card stagger-3 group relative overflow-hidden text-left bg-white rounded-3xl p-6 sm:p-7 border-2 border-slate-200/80 hover:border-violet-600 shadow-sm"
-          >
-            <div class="flex items-start justify-between">
-              <div class="w-12 h-12 rounded-2xl bg-violet-50 text-violet-600 font-black text-lg flex items-center justify-center group-hover:bg-violet-600 group-hover:text-white transition">3</div>
-              <span id="badge_flat_3bhk" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-violet-50 text-violet-700">0</span>
-            </div>
-            <h3 class="text-xl font-black text-slate-900 mt-5">3 BHK</h3>
-            <p class="text-xs text-slate-500 mt-1">Spacious luxury flat leads</p>
-          </button>
-
-          <!-- 4 BHK CARD -->
-          <button
-            id="btnSelect4Bhk"
-            class="premium-card stagger-4 group relative overflow-hidden text-left bg-white rounded-3xl p-6 sm:p-7 border-2 border-slate-200/80 hover:border-sky-600 shadow-sm"
-          >
-            <div class="flex items-start justify-between">
-              <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 font-black text-lg flex items-center justify-center group-hover:bg-sky-600 group-hover:text-white transition">4</div>
-              <span id="badge_flat_4bhk" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-sky-50 text-sky-700">0</span>
-            </div>
-            <h3 class="text-xl font-black text-slate-900 mt-5">4 BHK</h3>
-            <p class="text-xs text-slate-500 mt-1">Premium penthouse / 4 BHK</p>
           </button>
         </div>
-      </section>
+      </div>
 
-      <!-- VIEW C: PLOT SUB-MENU (Investment / Ready to Move) -->
-      <section id="plotSubView" class="hidden space-y-6 fade-in">
-        <div class="max-w-4xl mx-auto flex items-center justify-between">
-          <button id="backFromPlotSub" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50 shadow-xs transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-            </svg>
-            Back to Dashboard
-          </button>
-        </div>
-
-        <div class="text-center max-w-2xl mx-auto">
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Select Plot Category</h2>
-          <p class="text-sm text-slate-500 mt-1">Choose Investment or Ready to Move to manage entries.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-          <!-- INVESTMENT CARD -->
-          <button
-            id="btnSelectInvestment"
-            class="premium-card stagger-1 group relative overflow-hidden text-left bg-white rounded-3xl p-8 sm:p-10 border-2 border-slate-200/80 hover:border-amber-500 shadow-sm"
-          >
-            <div class="flex items-start justify-between">
-              <div class="w-16 h-16 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center group-hover:bg-amber-500 group-hover:text-white transition">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-                </svg>
-              </div>
-              <span id="badge_plot_investment" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-50 text-amber-700 border border-amber-200">0 Leads</span>
-            </div>
-            <h3 class="text-2xl font-black text-slate-900 mt-6 group-hover:text-amber-600 transition">INVESTMENT</h3>
-            <p class="text-sm text-slate-500 mt-1.5">Long-term appreciation & investor plot leads.</p>
-          </button>
-
-          <!-- READY TO MOVE CARD -->
-          <button
-            id="btnSelectReady"
-            class="premium-card stagger-2 group relative overflow-hidden text-left bg-white rounded-3xl p-8 sm:p-10 border-2 border-slate-200/80 hover:border-emerald-600 shadow-sm"
-          >
-            <div class="flex items-start justify-between">
-              <div class="w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-              <span id="badge_plot_ready_to_move" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">0 Leads</span>
-            </div>
-            <h3 class="text-2xl font-black text-slate-900 mt-6 group-hover:text-emerald-700 transition">READY TO MOVE</h3>
-            <p class="text-sm text-slate-500 mt-1.5">Immediate possession & residential plot leads.</p>
-          </button>
-        </div>
-      </section>
-
-      <!-- VIEW D: LEAD ENTRY FORM & TABLE -->
-      <section id="entryView" class="hidden space-y-6 fade-in">
-        <!-- Top Bar -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <!-- ==================== LEAD MANAGER VIEW ==================== -->
+      <div id="leadView" class="hidden space-y-5 view-enter">
+        <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-3">
-            <button id="backFromEntry" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50 shadow-xs transition">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-              </svg>
-              Back
+            <button id="backFromLeadBtn" type="button"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 hover:border-emerald-300 text-slate-700 font-semibold text-sm shadow-sm transition">
+              &larr; Back
             </button>
             <div>
-              <h2 id="entryViewTitle" class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">1 BHK Leads</h2>
-              <p class="text-xs text-slate-500">Add, edit, search or export entries for this category.</p>
+              <h2 id="leadViewTitle" class="text-xl font-extrabold text-slate-900">Leads</h2>
+              <p id="leadViewSubtitle" class="text-xs text-slate-500">Add, edit, search and manage client entries</p>
             </div>
           </div>
 
-          <button id="exportCsvBtn" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold shadow-sm transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-            </svg>
+          <button id="exportCsvBtn" type="button"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs sm:text-sm shadow-sm transition">
             Export CSV
           </button>
         </div>
 
-        <!-- Lead Entry Form Card -->
-        <div class="bg-white/95 backdrop-blur-sm rounded-3xl border border-slate-200/80 shadow-sm p-5 sm:p-7">
-          <h3 id="formHeading" class="text-base font-extrabold text-slate-900 mb-4 flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-            Add New Entry
-          </h3>
-          <form id="leadForm">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">S.No</label>
-                <input type="text" id="fSno" placeholder="Auto" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/15 outline-none text-sm font-medium transition" />
-              </div>
+        <!-- Add / Edit Lead Form -->
+        <form id="leadForm" class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 id="formHeading" class="text-sm font-extrabold uppercase tracking-wider text-emerald-800">Add New Lead</h3>
+            <button id="cancelEditBtn" type="button" class="hidden text-xs font-semibold text-rose-600 hover:underline">Cancel Edit</button>
+          </div>
 
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Name *</label>
-                <input type="text" id="fName" required placeholder="Client full name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/15 outline-none text-sm font-medium transition" />
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Mobile Number *</label>
-                <input type="tel" id="fMobile" required placeholder="10-digit mobile number" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/15 outline-none text-sm font-medium transition" />
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Profession</label>
-                <input type="text" id="fProfession" placeholder="e.g. Business / Job" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/15 outline-none text-sm font-medium transition" />
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Date</label>
-                <input type="date" id="fDate" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/15 outline-none text-sm font-medium transition" />
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Budget</label>
-                <input type="text" id="fBudget" placeholder="e.g. 45 Lakh" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/15 outline-none text-sm font-medium transition" />
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Requirement</label>
-                <input type="text" id="fRequirement" placeholder="Location / Size / Floor" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/15 outline-none text-sm font-medium transition" />
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Follow Up Date</label>
-                <input type="date" id="fFollowUp" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/15 outline-none text-sm font-medium transition" />
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Remark</label>
-                <input type="text" id="fRemark" placeholder="Notes / Status" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/15 outline-none text-sm font-medium transition" />
-              </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div>
+              <label for="leadName" class="block text-xs font-semibold text-slate-600 mb-1">Client Name *</label>
+              <input id="leadName" type="text" required placeholder="e.g. Rahul Sharma"
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white" />
             </div>
-
-            <!-- Form Buttons -->
-            <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-3">
-              <button
-                type="submit"
-                id="saveEntryBtn"
-                class="btn-shimmer px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white text-sm font-bold shadow-md shadow-emerald-900/15 transition flex items-center gap-2"
-              >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
-                <span id="saveEntryText">Save Entry</span>
-              </button>
-
-              <button
-                type="button"
-                id="cancelEditBtn"
-                class="hidden px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition"
-              >
-                Cancel Edit
-              </button>
+            <div>
+              <label for="leadMobile" class="block text-xs font-semibold text-slate-600 mb-1">Mobile Number *</label>
+              <input id="leadMobile" type="tel" required placeholder="e.g. 9876543210"
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white" />
             </div>
-          </form>
-        </div>
-
-        <!-- Leads Table Card -->
-        <div class="bg-white/95 backdrop-blur-sm rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
-          <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <h3 class="text-sm font-extrabold text-slate-800">Saved Entries (<span id="tableCount">0</span>)</h3>
-            <div class="relative w-full sm:w-72">
-              <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
-              <input
-                type="text"
-                id="searchInput"
-                placeholder="Search name, mobile, budget..."
-                class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-emerald-600 outline-none text-sm transition"
-              />
+            <div>
+              <label for="leadBudget" class="block text-xs font-semibold text-slate-600 mb-1">Budget</label>
+              <input id="leadBudget" type="text" placeholder="e.g. 45 Lakh"
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white" />
+            </div>
+            <div>
+              <label for="leadDate" class="block text-xs font-semibold text-slate-600 mb-1">Entry Date</label>
+              <input id="leadDate" type="date"
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white" />
+            </div>
+            <div>
+              <label for="leadFollowUp" class="block text-xs font-semibold text-slate-600 mb-1">Next Follow-Up Date</label>
+              <input id="leadFollowUp" type="date"
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white" />
+            </div>
+            <div>
+              <label for="leadRemark" class="block text-xs font-semibold text-slate-600 mb-1">Remark / Notes</label>
+              <input id="leadRemark" type="text" placeholder="Site visit, preference, etc."
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white" />
             </div>
           </div>
 
-          <div class="overflow-x-auto custom-scroll">
-            <table class="w-full text-left border-collapse min-w-[900px]">
-              <thead>
-                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                  <th class="px-4 py-3">S.No</th>
-                  <th class="px-4 py-3">Name</th>
-                  <th class="px-4 py-3">Mobile</th>
-                  <th class="px-4 py-3">Profession</th>
-                  <th class="px-4 py-3">Date</th>
-                  <th class="px-4 py-3">Budget</th>
-                  <th class="px-4 py-3">Requirement</th>
-                  <th class="px-4 py-3">Follow Up</th>
-                  <th class="px-4 py-3">Remark</th>
-                  <th class="px-4 py-3 text-right">Actions</th>
+          <div class="flex justify-end pt-1">
+            <button id="saveLeadBtn" type="submit"
+              class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-700 to-teal-700 hover:from-emerald-800 hover:to-teal-800 text-white font-bold text-sm shadow-md transition">
+              Save Lead
+            </button>
+          </div>
+        </form>
+
+        <!-- Search & Leads Table -->
+        <section class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="p-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <input id="searchLeadsInput" type="search" placeholder="Search by name, mobile, budget, or remark..."
+              class="w-full sm:max-w-sm rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white" />
+            <span id="tableCountBadge" class="text-xs font-bold text-slate-500">0 Entries</span>
+          </div>
+
+          <div class="overflow-x-auto table-scroll">
+            <table class="w-full text-left border-collapse min-w-[680px]">
+              <thead class="bg-slate-50 text-slate-500 text-[11px] uppercase tracking-wider font-semibold">
+                <tr>
+                  <th class="px-5 py-3.5">Client Name</th>
+                  <th class="px-5 py-3.5">Mobile</th>
+                  <th class="px-5 py-3.5">Budget</th>
+                  <th class="px-5 py-3.5">Entry Date</th>
+                  <th class="px-5 py-3.5">Follow-Up</th>
+                  <th class="px-5 py-3.5">Remark</th>
+                  <th class="px-5 py-3.5 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody id="leadsTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
             </table>
           </div>
-
-          <div id="tableEmptyState" class="hidden py-12 text-center">
-            <p class="text-sm font-semibold text-slate-500">No entries found in this category yet.</p>
+          <div id="leadsEmpty" class="hidden p-10 text-center text-slate-400 text-sm font-medium">
+            No leads saved in this category yet.
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </main>
   </div>
-  <!-- Firebase Realtime Database + Local Backup App Logic -->
+
+  <!-- ==================== DELETE CONFIRM MODAL ==================== -->
+  <div id="deleteModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white rounded-3xl p-6 shadow-2xl border border-slate-200 space-y-4">
+      <h3 class="text-lg font-extrabold text-slate-900">Delete Lead?</h3>
+      <p class="text-sm text-slate-600">This entry will be permanently removed from Firebase and local backup.</p>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button id="cancelDeleteBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm">Cancel</button>
+        <button id="confirmDeleteBtn" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CHANGE PASSWORD MODAL ==================== -->
+  <div id="passwordModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <form id="changePasswordForm" class="w-full max-w-sm bg-white rounded-3xl p-6 shadow-2xl border border-slate-200 space-y-4">
+      <h3 class="text-lg font-extrabold text-slate-900">Change Password</h3>
+      <p class="text-xs text-slate-500">New password will sync to Firebase and your device.</p>
+
+      <div>
+        <label for="currentPassword" class="block text-xs font-semibold text-slate-600 mb-1">Current Password</label>
+        <input id="currentPassword" type="password" required class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+      </div>
+      <div>
+        <label for="newPassword" class="block text-xs font-semibold text-slate-600 mb-1">New Password</label>
+        <input id="newPassword" type="password" required class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+      </div>
+      <div>
+        <label for="confirmPassword" class="block text-xs font-semibold text-slate-600 mb-1">Confirm New Password</label>
+        <input id="confirmPassword" type="password" required class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+      </div>
+
+      <p id="pwdChangeError" class="hidden text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
+
+      <div class="flex justify-end gap-2.5 pt-1">
+        <button id="cancelPwdBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm">Cancel</button>
+        <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm">Update</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-xl"></div>
+
+  <!-- ==================== FIREBASE + APP LOGIC ==================== -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, set, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import { getDatabase, ref, onValue, push, set, update, remove } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
 
-    // Your Firebase Realtime Database Config
-    const firebaseConfig = {
-      databaseURL: "https://aloksir-default-rtdb.asia-southeast1.firebasedatabase.app/"
-    };
+    // Configuration
+    const FIREBASE_DB_URL = 'https://aloksir-default-rtdb.asia-southeast1.firebasedatabase.app/';
+    const STORAGE_KEY = 'hh_leads_backup_v1';
+    const PWD_KEY = 'hh_admin_pwd_v1';
+    const ADMIN_USERNAME = 'admin';
+    const DEFAULT_ADMIN_PASSWORD = 'admin';
 
-    // Change appId if you want separate data for different branches on the same Firebase
-    const FIREBASE_APP_ID = "helping-human-portal";
-
-    // Initialize Firebase safely
-    let rtdb = null;
-    let isFirebaseConnected = false;
-    try {
-      const app = initializeApp(firebaseConfig);
-      rtdb = getDatabase(app);
-    } catch (err) {
-      console.warn("Firebase init failed, using localStorage fallback:", err);
-    }
-
-    // Categories Configuration
     const CATEGORIES = {
-      flat_1bhk: { label: '1 BHK', group: 'FLAT', badgeColor: 'bg-blue-50 text-blue-700 border-blue-200' },
-      flat_2bhk: { label: '2 BHK', group: 'FLAT', badgeColor: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
-      flat_3bhk: { label: '3 BHK', group: 'FLAT', badgeColor: 'bg-violet-50 text-violet-700 border-violet-200' },
-      flat_4bhk: { label: '4 BHK', group: 'FLAT', badgeColor: 'bg-sky-50 text-sky-700 border-sky-200' },
-      plot_investment: { label: 'Investment Plot', group: 'PLOT', badgeColor: 'bg-amber-50 text-amber-700 border-amber-200' },
-      plot_ready_to_move: { label: 'Ready to Move Plot', group: 'PLOT', badgeColor: 'bg-emerald-50 text-emerald-700 border-emerald-200' }
+      flat_1bhk: { label: '1 BHK Flat', group: 'flat' },
+      flat_2bhk: { label: '2 BHK Flat', group: 'flat' },
+      flat_3bhk: { label: '3 BHK Flat', group: 'flat' },
+      flat_4bhk: { label: '4 BHK Flat', group: 'flat' },
+      plot_investment: { label: 'Investment Plot', group: 'plot' },
+      plot_ready: { label: 'Ready to Move Plot', group: 'plot' }
     };
 
-    const STORAGE_KEY = 'helping_human_leads_v1';
-    const AUTH_PASS_KEY = 'helping_human_admin_pass_v1';
-    let currentAdminPassword = localStorage.getItem(AUTH_PASS_KEY) || '1234';
-
-    // In-memory store keyed by category
-    const store = {
+    // App State
+    let store = {
       flat_1bhk: [],
       flat_2bhk: [],
       flat_3bhk: [],
       flat_4bhk: [],
       plot_investment: [],
-      plot_ready_to_move: []
+      plot_ready: []
     };
 
-    function loadFromLocalStorage() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          Object.keys(store).forEach((cat) => {
-            store[cat] = Array.isArray(parsed[cat]) ? parsed[cat] : [];
-          });
-        }
-      } catch (err) {
-        console.warn('Could not load localStorage:', err);
-      }
-    }
+    let rtdb = null;
+    let isFirebaseConnected = false;
+    let listenersAttached = false;
+    let isAuthenticated = sessionStorage.getItem('hh_auth') === 'true';
+    let adminPassword = localStorage.getItem(PWD_KEY) || DEFAULT_ADMIN_PASSWORD;
+    let activeCategory = null;
+    let editingLeadId = null;
+    let pendingDelete = null;
+    let followUpFilter = 'all';
 
-    function saveToLocalStorage() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
-      } catch (err) {
-        console.warn('Could not save localStorage:', err);
-      }
-    }
-
-    let currentCategory = null;
-    let editingId = null;
-    let pendingDelete = null; // { category, id }
-    let followUpFilter = 'today'; // 'today' | 'tomorrow'
-    let isAuthenticated = false;
-
-    // DOM Elements
+    // DOM References
     const loginScreen = document.getElementById('loginScreen');
     const appShell = document.getElementById('appShell');
     const loginForm = document.getElementById('loginForm');
@@ -1012,43 +631,60 @@
     const loginPassword = document.getElementById('loginPassword');
     const loginError = document.getElementById('loginError');
     const togglePwdBtn = document.getElementById('togglePwdBtn');
-    const logoutBtn = document.getElementById('logoutBtn');
     const headerHomeBtn = document.getElementById('headerHomeBtn');
-
-    const dashboardView = document.getElementById('dashboardView');
-    const flatSubView = document.getElementById('flatSubView');
-    const plotSubView = document.getElementById('plotSubView');
-    const entryView = document.getElementById('entryView');
-
-    const syncBadge = document.getElementById('syncBadge');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const syncNowBtn = document.getElementById('syncNowBtn');
+    const syncIcon = document.getElementById('syncIcon');
     const syncDot = document.getElementById('syncDot');
     const syncText = document.getElementById('syncText');
 
-    // Date Helpers (Local YYYY-MM-DD)
-    function getLocalDateStr(offsetDays = 0) {
-      const d = new Date();
-      d.setDate(d.getDate() + offsetDays);
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
-    }
+    const dashboardView = document.getElementById('dashboardView');
+    const flatMenuView = document.getElementById('flatMenuView');
+    const plotMenuView = document.getElementById('plotMenuView');
+    const leadView = document.getElementById('leadView');
 
-    // Toast Helper
-    function showToast(msg, isError = false) {
-      const toast = document.getElementById('toast');
-      const toastMsg = document.getElementById('toastMsg');
-      const toastDot = document.getElementById('toastDot');
-      toastMsg.textContent = msg;
-      toastDot.className = `w-2.5 h-2.5 rounded-full ${isError ? 'bg-rose-400' : 'bg-emerald-400'}`;
-      toast.classList.remove('hidden');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
-    }
+    const cardFlat = document.getElementById('cardFlat');
+    const cardPlot = document.getElementById('cardPlot');
+    const backFromFlatBtn = document.getElementById('backFromFlatBtn');
+    const backFromPlotBtn = document.getElementById('backFromPlotBtn');
+    const backFromLeadBtn = document.getElementById('backFromLeadBtn');
 
-    // HTML Escape Helper to prevent XSS & broken table markup
-    function escapeHtml(str) {
-      return String(str ?? '')
+    const btnShowAllLeads = document.getElementById('btnShowAllLeads');
+    const btnTodayFollowUps = document.getElementById('btnTodayFollowUps');
+    const btnTomorrowFollowUps = document.getElementById('btnTomorrowFollowUps');
+    const followUpTableBody = document.getElementById('followUpTableBody');
+    const followUpEmpty = document.getElementById('followUpEmpty');
+
+    const leadViewTitle = document.getElementById('leadViewTitle');
+    const leadViewSubtitle = document.getElementById('leadViewSubtitle');
+    const leadForm = document.getElementById('leadForm');
+    const formHeading = document.getElementById('formHeading');
+    const saveLeadBtn = document.getElementById('saveLeadBtn');
+    const cancelEditBtn = document.getElementById('cancelEditBtn');
+    const searchLeadsInput = document.getElementById('searchLeadsInput');
+    const leadsTableBody = document.getElementById('leadsTableBody');
+    const leadsEmpty = document.getElementById('leadsEmpty');
+    const tableCountBadge = document.getElementById('tableCountBadge');
+
+    const exportAllCsvBtn = document.getElementById('exportAllCsvBtn');
+    const exportCsvBtn = document.getElementById('exportCsvBtn');
+
+    const deleteModal = document.getElementById('deleteModal');
+    const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
+    const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+
+    const passwordModal = document.getElementById('passwordModal');
+    const openPwdModalBtn = document.getElementById('openPwdModalBtn');
+    const cancelPwdBtn = document.getElementById('cancelPwdBtn');
+    const changePasswordForm = document.getElementById('changePasswordForm');
+    const pwdChangeError = document.getElementById('pwdChangeError');
+
+    const toast = document.getElementById('toast');
+    let toastTimer = null;
+
+    // Helper Functions
+    function escapeHtml(value) {
+      return String(value ?? '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -1056,371 +692,468 @@
         .replace(/'/g, '&#39;');
     }
 
-    // Update Top Navbar Live Sync Badge
-    function setSyncStatus(mode = 'local') {
-      if (mode === 'live') {
-        isFirebaseConnected = true;
-        syncDot.className = 'w-2 h-2 rounded-full bg-emerald-300 animate-pulse shrink-0';
-        syncText.textContent = 'Live Sync';
-      } else if (mode === 'connecting') {
-        syncDot.className = 'w-2 h-2 rounded-full bg-amber-300 animate-pulse shrink-0';
-        syncText.textContent = 'Connecting...';
-      } else {
-        isFirebaseConnected = false;
-        syncDot.className = 'w-2 h-2 rounded-full bg-slate-300 shrink-0';
-        syncText.textContent = 'Offline Backup';
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function getDateOffset(days = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + days);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function setSyncStatus(connected, label) {
+      isFirebaseConnected = connected;
+      syncText.textContent = label || (connected ? 'Live Sync' : 'Offline Backup');
+      syncDot.className = `w-2 h-2 rounded-full pulse-dot ${connected ? 'bg-emerald-300' : 'bg-amber-300'}`;
+    }
+
+    function saveToLocalStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      } catch (e) {
+        console.warn('LocalStorage save failed:', e);
       }
     }
 
-    // Switch Active View
-    function showView(viewEl) {
-      [dashboardView, flatSubView, plotSubView, entryView].forEach((v) => v.classList.add('hidden'));
-      viewEl.classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    function loadFromLocalStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          Object.keys(CATEGORIES).forEach((cat) => {
+            store[cat] = Array.isArray(parsed[cat]) ? parsed[cat] : [];
+          });
+        }
+      } catch (e) {
+        console.warn('LocalStorage load failed:', e);
+      }
     }
 
-    // Update KPI Stat Cards & Category Badges
-    function updateCounts() {
-      const flatCount =
-        store.flat_1bhk.length +
-        store.flat_2bhk.length +
-        store.flat_3bhk.length +
-        store.flat_4bhk.length;
-      const plotCount =
-        store.plot_investment.length +
-        store.plot_ready_to_move.length;
-      const totalCount = flatCount + plotCount;
+    function savePasswordLocal(pwd) {
+      try {
+        localStorage.setItem(PWD_KEY, pwd);
+      } catch (e) {
+        console.warn('Password save failed:', e);
+      }
+    }
 
-      const todayStr = getLocalDateStr(0);
-      let todayCalls = 0;
-      Object.keys(store).forEach((cat) => {
-        store[cat].forEach((item) => {
-          if (item.followUpDate === todayStr) todayCalls++;
-        });
+    async function savePasswordRemote(pwd) {
+      if (!rtdb) return;
+      try {
+        await set(ref(rtdb, 'settings/adminPassword'), pwd);
+      } catch (e) {
+        console.warn('Remote password sync failed:', e);
+      }
+    }
+
+    // Initialize Firebase
+    try {
+      const app = initializeApp({ databaseURL: FIREBASE_DB_URL });
+      rtdb = getDatabase(app);
+    } catch (e) {
+      console.warn('Firebase init error:', e);
+      setSyncStatus(false, 'Offline');
+    }
+
+    function attachFirebaseListeners() {
+      if (!rtdb || listenersAttached) return;
+      listenersAttached = true;
+
+      onValue(ref(rtdb, '.info/connected'), (snap) => {
+        setSyncStatus(Boolean(snap.val()), snap.val() ? 'Live Sync' : 'Offline');
       });
 
-      document.getElementById('kpiTotalLeads').textContent = totalCount;
-      document.getElementById('kpiFlatLeads').textContent = flatCount;
-      document.getElementById('kpiPlotLeads').textContent = plotCount;
-      document.getElementById('kpiTodayCalls').textContent = todayCalls;
+      onValue(ref(rtdb, 'settings/adminPassword'), (snap) => {
+        const remotePwd = snap.val();
+        if (typeof remotePwd === 'string' && remotePwd.length >= 4) {
+          adminPassword = remotePwd;
+          savePasswordLocal(remotePwd);
+        }
+      });
+
+      Object.keys(CATEGORIES).forEach((cat) => {
+        onValue(ref(rtdb, `leads/${cat}`), (snap) => {
+          const data = snap.val();
+          if (data && typeof data === 'object') {
+            store[cat] = Object.entries(data)
+              .map(([id, val]) => ({ id, ...val }))
+              .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          } else {
+            store[cat] = [];
+          }
+          saveToLocalStorage();
+          refreshAllUI();
+        }, () => {
+          setSyncStatus(false, 'Offline');
+        });
+      });
+    }
+
+    // UI Counts & Rendering
+    function updateCounts() {
+      const flatCount =
+        (store.flat_1bhk?.length || 0) +
+        (store.flat_2bhk?.length || 0) +
+        (store.flat_3bhk?.length || 0) +
+        (store.flat_4bhk?.length || 0);
+      const plotCount =
+        (store.plot_investment?.length || 0) +
+        (store.plot_ready?.length || 0);
 
       document.getElementById('flatTotalBadge').textContent = `${flatCount} ${flatCount === 1 ? 'Lead' : 'Leads'}`;
       document.getElementById('plotTotalBadge').textContent = `${plotCount} ${plotCount === 1 ? 'Lead' : 'Leads'}`;
 
-      document.getElementById('badge_flat_1bhk').textContent = store.flat_1bhk.length;
-      document.getElementById('badge_flat_2bhk').textContent = store.flat_2bhk.length;
-      document.getElementById('badge_flat_3bhk').textContent = store.flat_3bhk.length;
-      document.getElementById('badge_flat_4bhk').textContent = store.flat_4bhk.length;
-
-      const invCount = store.plot_investment.length;
-      const readyCount = store.plot_ready_to_move.length;
-      document.getElementById('badge_plot_investment').textContent = `${invCount} ${invCount === 1 ? 'Lead' : 'Leads'}`;
-      document.getElementById('badge_plot_ready_to_move').textContent = `${readyCount} ${readyCount === 1 ? 'Lead' : 'Leads'}`;
+      Object.keys(CATEGORIES).forEach((cat) => {
+        const badge = document.getElementById(`badge_${cat}`);
+        if (badge) {
+          const count = (store[cat] || []).length;
+          badge.textContent = cat.startsWith('plot_') ? `${count} ${count === 1 ? 'Lead' : 'Leads'}` : String(count);
+        }
+      });
     }
 
-    // Render Today / Tomorrow Follow-Up Reminders Table
+    function updateFilterButtonStyles(allCount, todayCount, tomorrowCount) {
+      document.getElementById('allCountBadge').textContent = allCount;
+      document.getElementById('todayCountBadge').textContent = todayCount;
+      document.getElementById('tomorrowCountBadge').textContent = tomorrowCount;
+
+      const activeCls = 'bg-emerald-700 text-white shadow-sm';
+      const inactiveCls = 'text-slate-600 hover:bg-white/70';
+
+      btnShowAllLeads.className = `px-3.5 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap ${followUpFilter === 'all' ? activeCls : inactiveCls}`;
+      btnTodayFollowUps.className = `px-3.5 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap ${followUpFilter === 'today' ? activeCls : inactiveCls}`;
+      btnTomorrowFollowUps.className = `px-3.5 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap ${followUpFilter === 'tomorrow' ? activeCls : inactiveCls}`;
+    }
+
     function renderFollowUps() {
-      const todayStr = getLocalDateStr(0);
-      const tomorrowStr = getLocalDateStr(1);
+      const todayStr = getDateOffset(0);
+      const tomorrowStr = getDateOffset(1);
 
-      const todayItems = [];
-      const tomorrowItems = [];
-
-      Object.keys(store).forEach((cat) => {
-        store[cat].forEach((item) => {
-          if (item.followUpDate === todayStr) {
-            todayItems.push({ ...item, _cat: cat });
-          } else if (item.followUpDate === tomorrowStr) {
-            tomorrowItems.push({ ...item, _cat: cat });
-          }
+      const allItems = [];
+      Object.keys(CATEGORIES).forEach((cat) => {
+        (store[cat] || []).forEach((item) => {
+          allItems.push({ ...item, category: cat, categoryLabel: CATEGORIES[cat].label });
         });
       });
+      allItems.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 
-      document.getElementById('todayFollowCount').textContent = todayItems.length;
-      document.getElementById('tomorrowFollowCount').textContent = tomorrowItems.length;
+      const todayItems = allItems.filter((i) => i.followup === todayStr);
+      const tomorrowItems = allItems.filter((i) => i.followup === tomorrowStr);
 
-      const btnToday = document.getElementById('btnFollowToday');
-      const btnTomorrow = document.getElementById('btnFollowTomorrow');
-      const subtitle = document.getElementById('followUpSubtitle');
+      updateFilterButtonStyles(allItems.length, todayItems.length, tomorrowItems.length);
 
-      if (followUpFilter === 'today') {
-        btnToday.className = 'px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 bg-white text-slate-900 shadow-sm';
-        btnTomorrow.className = 'px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 text-white/80 hover:text-white';
-        subtitle.textContent = `Showing all follow-ups scheduled for Today (${todayStr})`;
-      } else {
-        btnTomorrow.className = 'px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 bg-white text-slate-900 shadow-sm';
-        btnToday.className = 'px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 text-white/80 hover:text-white';
-        subtitle.textContent = `Showing all follow-ups scheduled for Tomorrow (${tomorrowStr})`;
-      }
+      const filtered = followUpFilter === 'today' ? todayItems : followUpFilter === 'tomorrow' ? tomorrowItems : allItems;
 
-      const activeList = followUpFilter === 'today' ? todayItems : tomorrowItems;
-      const tbody = document.getElementById('followUpTableBody');
-      const emptyEl = document.getElementById('followUpEmpty');
-      tbody.innerHTML = '';
-
-      if (activeList.length === 0) {
-        emptyEl.classList.remove('hidden');
+      if (!filtered.length) {
+        followUpTableBody.innerHTML = '';
+        followUpEmpty.classList.remove('hidden');
         return;
       }
-      emptyEl.classList.add('hidden');
 
-      activeList.forEach((item) => {
-        const catMeta = CATEGORIES[item._cat] || { label: item._cat, badgeColor: 'bg-slate-100 text-slate-700 border-slate-200' };
-        const tr = document.createElement('tr');
-        tr.className = 'hover:bg-slate-50/90 transition';
-        tr.innerHTML = `
-          <td class="px-5 py-3.5 whitespace-nowrap">
-            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border ${catMeta.badgeColor}">${escapeHtml(catMeta.label)}</span>
-          </td>
-          <td class="px-4 py-3.5 font-bold text-slate-900 whitespace-nowrap">${escapeHtml(item.name || '-')}</td>
-          <td class="px-4 py-3.5 whitespace-nowrap">
-            <a href="tel:${escapeHtml(item.mobile || '')}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white text-xs font-bold transition">
-              ${escapeHtml(item.mobile || '-')}
-            </a>
-          </td>
-          <td class="px-4 py-3.5 font-semibold text-emerald-700 whitespace-nowrap">${escapeHtml(item.budget || '-')}</td>
-          <td class="px-4 py-3.5 text-slate-600 max-w-[200px] truncate">${escapeHtml(item.remark || '-')}</td>
-          <td class="px-5 py-3.5 text-right whitespace-nowrap">
-            <button data-jump-cat="${escapeHtml(item._cat)}" data-jump-id="${escapeHtml(item.id)}" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-emerald-600 text-white text-xs font-bold transition">
-              View / Edit
-            </button>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
+      followUpEmpty.classList.add('hidden');
+      followUpTableBody.innerHTML = filtered
+        .map((item) => `
+          <tr class="hover:bg-emerald-50/40 transition-colors">
+            <td class="px-5 py-3.5 whitespace-nowrap">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-100">${escapeHtml(item.categoryLabel)}</span>
+            </td>
+            <td class="px-5 py-3.5 font-semibold text-slate-900">${escapeHtml(item.name)}</td>
+            <td class="px-5 py-3.5 whitespace-nowrap">
+              <a href="tel:${escapeHtml(item.mobile)}" class="inline-flex items-center px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 font-semibold text-xs">${escapeHtml(item.mobile)}</a>
+            </td>
+            <td class="px-5 py-3.5 text-slate-700">${escapeHtml(item.budget || '-')}</td>
+            <td class="px-5 py-3.5 whitespace-nowrap text-slate-700">${escapeHtml(item.followup || '-')}</td>
+            <td class="px-5 py-3.5 text-slate-600 max-w-xs truncate">${escapeHtml(item.remark || '-')}</td>
+            <td class="px-5 py-3.5 text-right whitespace-nowrap">
+              <button data-jump-cat="${escapeHtml(item.category)}" data-jump-id="${escapeHtml(item.id)}" type="button"
+                class="jump-edit-btn px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-emerald-800 text-white text-xs font-semibold transition">
+                View / Edit
+              </button>
+            </td>
+          </tr>
+        `)
+        .join('');
 
-      tbody.querySelectorAll('[data-jump-cat]').forEach((btn) => {
+      document.querySelectorAll('.jump-edit-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const cat = btn.getAttribute('data-jump-cat');
-          const id = btn.getAttribute('data-jump-id');
+          const cat = btn.dataset.jumpCat;
+          const id = btn.dataset.jumpId;
           openCategory(cat);
-          startEdit(cat, id);
+          const item = (store[cat] || []).find((x) => x.id === id);
+          if (item) startEdit(item);
         });
       });
     }
 
-    // Render Leads Table for Current Category with Live Search
     function renderLeadsTable() {
-      if (!currentCategory) return;
-      const list = store[currentCategory] || [];
-      const query = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+      if (!activeCategory) return;
+      const query = (searchLeadsInput.value || '').trim().toLowerCase();
+      const rows = (store[activeCategory] || []).filter((item) => {
+        if (!query) return true;
+        return [item.name, item.mobile, item.budget, item.remark, item.followup]
+          .some((v) => String(v || '').toLowerCase().includes(query));
+      });
 
-      const filtered = query
-        ? list.filter((item) =>
-            [item.sno, item.name, item.mobile, item.profession, item.date, item.budget, item.requirement, item.followUpDate, item.remark]
-              .some((v) => String(v || '').toLowerCase().includes(query))
-          )
-        : list;
+      tableCountBadge.textContent = `${rows.length} ${rows.length === 1 ? 'Entry' : 'Entries'}`;
 
-      document.getElementById('tableCount').textContent = filtered.length;
-      const tbody = document.getElementById('leadsTableBody');
-      const emptyEl = document.getElementById('tableEmptyState');
-      tbody.innerHTML = '';
-
-      if (filtered.length === 0) {
-        emptyEl.classList.remove('hidden');
+      if (!rows.length) {
+        leadsTableBody.innerHTML = '';
+        leadsEmpty.classList.remove('hidden');
         return;
       }
-      emptyEl.classList.add('hidden');
 
-      filtered.forEach((item, idx) => {
-        const tr = document.createElement('tr');
-        tr.className = 'hover:bg-slate-50/90 transition';
-        tr.innerHTML = `
-          <td class="px-4 py-3.5 font-bold text-slate-500 whitespace-nowrap">${escapeHtml(item.sno || idx + 1)}</td>
-          <td class="px-4 py-3.5 font-bold text-slate-900 whitespace-nowrap">${escapeHtml(item.name || '-')}</td>
-          <td class="px-4 py-3.5 whitespace-nowrap">
-            <a href="tel:${escapeHtml(item.mobile || '')}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white text-xs font-bold transition">
-              ${escapeHtml(item.mobile || '-')}
-            </a>
-          </td>
-          <td class="px-4 py-3.5 text-slate-600 whitespace-nowrap">${escapeHtml(item.profession || '-')}</td>
-          <td class="px-4 py-3.5 text-slate-600 whitespace-nowrap">${escapeHtml(item.date || '-')}</td>
-          <td class="px-4 py-3.5 font-semibold text-emerald-700 whitespace-nowrap">${escapeHtml(item.budget || '-')}</td>
-          <td class="px-4 py-3.5 text-slate-600 max-w-[180px] truncate">${escapeHtml(item.requirement || '-')}</td>
-          <td class="px-4 py-3.5 whitespace-nowrap">
-            ${item.followUpDate
-              ? `<span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 text-xs font-bold">${escapeHtml(item.followUpDate)}</span>`
-              : '<span class="text-slate-400">-</span>'}
-          </td>
-          <td class="px-4 py-3.5 text-slate-600 max-w-[180px] truncate">${escapeHtml(item.remark || '-')}</td>
-          <td class="px-4 py-3.5 text-right whitespace-nowrap space-x-1.5">
-            <button data-edit-id="${escapeHtml(item.id)}" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-blue-600 hover:text-white text-slate-700 text-xs font-bold transition">Edit</button>
-            <button data-del-id="${escapeHtml(item.id)}" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 hover:text-white text-rose-600 text-xs font-bold transition">Delete</button>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
+      leadsEmpty.classList.add('hidden');
+      leadsTableBody.innerHTML = rows
+        .map((item) => `
+          <tr class="hover:bg-emerald-50/40 transition-colors">
+            <td class="px-5 py-3.5 font-semibold text-slate-900">${escapeHtml(item.name)}</td>
+            <td class="px-5 py-3.5 whitespace-nowrap">
+              <a href="tel:${escapeHtml(item.mobile)}" class="inline-flex items-center px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 font-semibold text-xs">${escapeHtml(item.mobile)}</a>
+            </td>
+            <td class="px-5 py-3.5 text-slate-700">${escapeHtml(item.budget || '-')}</td>
+            <td class="px-5 py-3.5 whitespace-nowrap text-slate-600">${escapeHtml(item.date || '-')}</td>
+            <td class="px-5 py-3.5 whitespace-nowrap text-slate-700 font-medium">${escapeHtml(item.followup || '-')}</td>
+            <td class="px-5 py-3.5 text-slate-600 max-w-xs truncate">${escapeHtml(item.remark || '-')}</td>
+            <td class="px-5 py-3.5 text-right whitespace-nowrap space-x-1.5">
+              <button data-edit-id="${escapeHtml(item.id)}" type="button" class="edit-lead-btn px-2.5 py-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-semibold">Edit</button>
+              <button data-delete-id="${escapeHtml(item.id)}" type="button" class="delete-lead-btn px-2.5 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-semibold">Delete</button>
+            </td>
+          </tr>
+        `)
+        .join('');
 
-      tbody.querySelectorAll('[data-edit-id]').forEach((btn) => {
-        btn.addEventListener('click', () => startEdit(currentCategory, btn.getAttribute('data-edit-id')));
-      });
-      tbody.querySelectorAll('[data-del-id]').forEach((btn) => {
+      document.querySelectorAll('.edit-lead-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          pendingDelete = { category: currentCategory, id: btn.getAttribute('data-del-id') };
-          document.getElementById('deleteModal').classList.remove('hidden');
+          const item = (store[activeCategory] || []).find((x) => x.id === btn.dataset.editId);
+          if (item) startEdit(item);
+        });
+      });
+
+      document.querySelectorAll('.delete-lead-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          pendingDelete = { category: activeCategory, id: btn.dataset.deleteId };
+          deleteModal.classList.remove('hidden');
         });
       });
     }
 
-    // Refresh all visible UI elements
     function refreshAllUI() {
       updateCounts();
       renderFollowUps();
-      if (currentCategory) {
-        renderLeadsTable();
-      }
-    }
-
-    // Reset Lead Entry Form
-    function resetLeadForm() {
-      editingId = null;
-      document.getElementById('leadForm').reset();
-      document.getElementById('fDate').value = getLocalDateStr(0);
-      document.getElementById('formHeading').innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Add New Entry`;
-      document.getElementById('saveEntryText').textContent = 'Save Entry';
-      document.getElementById('cancelEditBtn').classList.add('hidden');
-    }
-
-    // Open a Specific Category Lead View
-    function openCategory(cat) {
-      if (!CATEGORIES[cat]) return;
-      currentCategory = cat;
-      document.getElementById('entryViewTitle').textContent = `${CATEGORIES[cat].label} Leads`;
-      document.getElementById('searchInput').value = '';
-      resetLeadForm();
       renderLeadsTable();
-      showView(entryView);
     }
 
-    // Populate Form for Editing an Existing Lead
-    function startEdit(cat, id) {
-      const item = (store[cat] || []).find((entry) => entry.id === id);
-      if (!item) return;
-      editingId = id;
-      document.getElementById('fSno').value = item.sno || '';
-      document.getElementById('fName').value = item.name || '';
-      document.getElementById('fMobile').value = item.mobile || '';
-      document.getElementById('fProfession').value = item.profession || '';
-      document.getElementById('fDate').value = item.date || '';
-      document.getElementById('fBudget').value = item.budget || '';
-      document.getElementById('fRequirement').value = item.requirement || '';
-      document.getElementById('fFollowUp').value = item.followUpDate || '';
-      document.getElementById('fRemark').value = item.remark || '';
+    // View Navigation
+    function hideAllViews() {
+      dashboardView.classList.add('hidden');
+      flatMenuView.classList.add('hidden');
+      plotMenuView.classList.add('hidden');
+      leadView.classList.add('hidden');
+    }
 
-      document.getElementById('formHeading').innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span> Edit Entry`;
-      document.getElementById('saveEntryText').textContent = 'Update Entry';
-      document.getElementById('cancelEditBtn').classList.remove('hidden');
+    function showDashboard() {
+      activeCategory = null;
+      resetLeadForm();
+      hideAllViews();
+      dashboardView.classList.remove('hidden');
+      refreshAllUI();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Listen to Firebase Realtime Database Updates
-    let firebaseListenersAttached = false;
-    function attachFirebaseListeners() {
-      if (!rtdb) {
-        setSyncStatus('local');
-        return;
-      }
-      if (firebaseListenersAttached) return;
-      firebaseListenersAttached = true;
-
-      // Monitor real-time connection state
-      const connectedRef = ref(rtdb, '.info/connected');
-      onValue(connectedRef, (snap) => {
-        if (snap.val() === true) {
-          setSyncStatus('live');
-        } else {
-          setSyncStatus('local');
-        }
-      });
-
-      // Listen for synced admin password
-      const passRef = ref(rtdb, `${FIREBASE_APP_ID}/settings/adminPassword`);
-      onValue(passRef, (snap) => {
-        const val = snap.val();
-        if (typeof val === 'string' && val.length >= 4) {
-          currentAdminPassword = val;
-          localStorage.setItem(AUTH_PASS_KEY, val);
-        }
-      });
-
-      // Listen for all 6 lead categories in real time
-      Object.keys(store).forEach((cat) => {
-        const catRef = ref(rtdb, `${FIREBASE_APP_ID}/leads/${cat}`);
-        onValue(
-          catRef,
-          (snap) => {
-            const data = snap.val();
-            if (data && typeof data === 'object') {
-              store[cat] = Object.entries(data)
-                .map(([key, val]) => ({ id: key, ...val }))
-                .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-            } else {
-              store[cat] = [];
-            }
-            saveToLocalStorage();
-            refreshAllUI();
-          },
-          (err) => {
-            console.warn(`Firebase read error (${cat}):`, err);
-            setSyncStatus('local');
-          }
-        );
-      });
+    function showFlatMenu() {
+      activeCategory = null;
+      hideAllViews();
+      flatMenuView.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // ---------------- EVENT LISTENERS ----------------
+    function showPlotMenu() {
+      activeCategory = null;
+      hideAllViews();
+      plotMenuView.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
-    // Login Password Visibility Toggle
-    togglePwdBtn.addEventListener('click', () => {
-      loginPassword.type = loginPassword.type === 'password' ? 'text' : 'password';
-    });
+    function openCategory(cat) {
+      if (!CATEGORIES[cat]) return;
+      activeCategory = cat;
+      resetLeadForm();
+      searchLeadsInput.value = '';
+      leadViewTitle.textContent = CATEGORIES[cat].label;
+      leadViewSubtitle.textContent = `Manage ${CATEGORIES[cat].label} client leads`;
+      hideAllViews();
+      leadView.classList.remove('hidden');
+      renderLeadsTable();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
-    // Login Form Submit
-    loginForm.addEventListener('submit', (e) => {
+    // Form Handling
+    function resetLeadForm() {
+      editingLeadId = null;
+      leadForm.reset();
+      document.getElementById('leadDate').value = getDateOffset(0);
+      formHeading.textContent = 'Add New Lead';
+      saveLeadBtn.textContent = 'Save Lead';
+      cancelEditBtn.classList.add('hidden');
+    }
+
+    function startEdit(item) {
+      editingLeadId = item.id;
+      document.getElementById('leadName').value = item.name || '';
+      document.getElementById('leadMobile').value = item.mobile || '';
+      document.getElementById('leadBudget').value = item.budget || '';
+      document.getElementById('leadDate').value = item.date || getDateOffset(0);
+      document.getElementById('leadFollowUp').value = item.followup || '';
+      document.getElementById('leadRemark').value = item.remark || '';
+      formHeading.textContent = 'Edit Lead';
+      saveLeadBtn.textContent = 'Update Lead';
+      cancelEditBtn.classList.remove('hidden');
+      leadForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    leadForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const user = loginUsername.value.trim().toLowerCase();
-      const pass = loginPassword.value;
+      if (!activeCategory) return;
 
-      if (user === 'admin' && pass === currentAdminPassword) {
-        isAuthenticated = true;
-        sessionStorage.setItem('hh_logged_in', '1');
-        loginError.classList.add('hidden');
-        loginScreen.classList.add('hidden');
-        appShell.classList.remove('hidden');
-        showView(dashboardView);
-        refreshAllUI();
-        attachFirebaseListeners();
-        showToast('Welcome back, Admin');
+      const payload = {
+        name: document.getElementById('leadName').value.trim(),
+        mobile: document.getElementById('leadMobile').value.trim(),
+        budget: document.getElementById('leadBudget').value.trim(),
+        date: document.getElementById('leadDate').value || getDateOffset(0),
+        followup: document.getElementById('leadFollowUp').value || '',
+        remark: document.getElementById('leadRemark').value.trim(),
+        updatedAt: Date.now()
+      };
+
+      if (editingLeadId) {
+        const idx = store[activeCategory].findIndex((x) => x.id === editingLeadId);
+        if (idx >= 0) store[activeCategory][idx] = { ...store[activeCategory][idx], ...payload };
+        if (rtdb) await update(ref(rtdb, `leads/${activeCategory}/${editingLeadId}`), payload).catch(() => {});
+        showToast('Lead updated');
       } else {
-        loginError.classList.remove('hidden');
+        const newId = rtdb ? push(ref(rtdb, `leads/${activeCategory}`)).key : `local_${Date.now()}`;
+        const fullItem = { id: newId, ...payload, createdAt: Date.now() };
+        store[activeCategory].unshift(fullItem);
+        if (rtdb) await set(ref(rtdb, `leads/${activeCategory}/${newId}`), { ...payload, createdAt: fullItem.createdAt }).catch(() => {});
+        showToast('Lead added');
       }
-    });
 
-    // Logout
-    logoutBtn.addEventListener('click', () => {
-      isAuthenticated = false;
-      sessionStorage.removeItem('hh_logged_in');
-      loginForm.reset();
-      loginError.classList.add('hidden');
-      appShell.classList.add('hidden');
-      loginScreen.classList.remove('hidden');
-      showToast('Logged out successfully');
-    });
-
-    // Header Logo -> Home Dashboard
-    headerHomeBtn.addEventListener('click', () => {
-      currentCategory = null;
-      showView(dashboardView);
+      saveToLocalStorage();
+      resetLeadForm();
       refreshAllUI();
     });
 
-    // Sync Now Button
-    document.getElementById('syncNowBtn').addEventListener('click', () => {
-      const icon = document.getElementById('syncNowIcon');
-      icon.classList.add('animate-spin');
-      setTimeout(() => icon.classList.remove('animate-spin'), 750);
+    cancelEditBtn.addEventListener('click', resetLeadForm);
+    searchLeadsInput.addEventListener('input', renderLeadsTable);
 
+    // Delete Modal Handlers
+    cancelDeleteBtn.addEventListener('click', () => {
+      pendingDelete = null;
+      deleteModal.classList.add('hidden');
+    });
+
+    confirmDeleteBtn.addEventListener('click', async () => {
+      if (!pendingDelete) return;
+      const { category, id } = pendingDelete;
+      store[category] = (store[category] || []).filter((x) => x.id !== id);
+      saveToLocalStorage();
+      if (rtdb) await remove(ref(rtdb, `leads/${category}/${id}`)).catch(() => {});
+      pendingDelete = null;
+      deleteModal.classList.add('hidden');
+      refreshAllUI();
+      showToast('Lead deleted');
+    });
+
+    // CSV Export Helpers
+    function exportLeadsToCsv(rows, filename) {
+      const headers = ['Category', 'Name', 'Mobile', 'Budget', 'Date', 'FollowUp', 'Remark'];
+      const escapeCsv = (val) => `"${String(val || '').replace(/"/g, '""')}"`;
+      const lines = [
+        headers.map(escapeCsv).join(','),
+        ...rows.map((r) =>
+          [r.categoryLabel || r.category || '', r.name, r.mobile, r.budget, r.date, r.followup, r.remark]
+            .map(escapeCsv)
+            .join(',')
+        )
+      ];
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    exportAllCsvBtn.addEventListener('click', () => {
+      const allRows = [];
+      Object.keys(CATEGORIES).forEach((cat) => {
+        (store[cat] || []).forEach((item) => {
+          allRows.push({ ...item, category: cat, categoryLabel: CATEGORIES[cat].label });
+        });
+      });
+      if (!allRows.length) {
+        showToast('No leads available to export');
+        return;
+      }
+      exportLeadsToCsv(allRows, `all-leads-${getDateOffset(0)}.csv`);
+      showToast(`Exported all ${allRows.length} leads`);
+    });
+
+    exportCsvBtn.addEventListener('click', () => {
+      if (!activeCategory) return;
+      const rows = (store[activeCategory] || []).map((item) => ({
+        ...item,
+        category: activeCategory,
+        categoryLabel: CATEGORIES[activeCategory].label
+      }));
+      if (!rows.length) {
+        showToast('No leads in this category to export');
+        return;
+      }
+      exportLeadsToCsv(rows, `${activeCategory}-leads-${getDateOffset(0)}.csv`);
+      showToast(`Exported ${rows.length} leads`);
+    });
+
+    // Follow-Up Filter Buttons
+    btnShowAllLeads.addEventListener('click', () => {
+      followUpFilter = 'all';
+      renderFollowUps();
+    });
+    btnTodayFollowUps.addEventListener('click', () => {
+      followUpFilter = 'today';
+      renderFollowUps();
+    });
+    btnTomorrowFollowUps.addEventListener('click', () => {
+      followUpFilter = 'tomorrow';
+      renderFollowUps();
+    });
+
+    // Navigation Click Events
+    cardFlat.addEventListener('click', showFlatMenu);
+    cardPlot.addEventListener('click', showPlotMenu);
+    backFromFlatBtn.addEventListener('click', showDashboard);
+    backFromPlotBtn.addEventListener('click', showDashboard);
+    backFromLeadBtn.addEventListener('click', () => {
+      if (activeCategory && CATEGORIES[activeCategory].group === 'flat') showFlatMenu();
+      else if (activeCategory && CATEGORIES[activeCategory].group === 'plot') showPlotMenu();
+      else showDashboard();
+    });
+    headerHomeBtn.addEventListener('click', showDashboard);
+
+    document.querySelectorAll('.category-card').forEach((card) => {
+      card.addEventListener('click', () => openCategory(card.dataset.category));
+    });
+
+    // Sync Now
+    syncNowBtn.addEventListener('click', () => {
+      syncIcon.classList.add('animate-spin');
       if (rtdb) {
         attachFirebaseListeners();
         refreshAllUI();
@@ -1428,199 +1161,27 @@
       } else {
         loadFromLocalStorage();
         refreshAllUI();
-        showToast('Local data refreshed');
+        showToast('Local backup refreshed');
       }
+      setTimeout(() => syncIcon.classList.remove('animate-spin'), 700);
     });
 
-    // Follow-Up Today / Tomorrow Toggle
-    document.getElementById('btnFollowToday').addEventListener('click', () => {
-      followUpFilter = 'today';
-      renderFollowUps();
-    });
-    document.getElementById('btnFollowTomorrow').addEventListener('click', () => {
-      followUpFilter = 'tomorrow';
-      renderFollowUps();
-    });
-
-    // Dashboard Category Navigation (FLAT & PLOT)
-    document.getElementById('btnSelectFlat').addEventListener('click', () => showView(flatSubView));
-    document.getElementById('btnSelectPlot').addEventListener('click', () => showView(plotSubView));
-
-    // Sub-menu Back Buttons
-    document.getElementById('backFromFlatSub').addEventListener('click', () => showView(dashboardView));
-    document.getElementById('backFromPlotSub').addEventListener('click', () => showView(dashboardView));
-
-    // Flat Sub-Category Cards
-    document.getElementById('btnSelect1Bhk').addEventListener('click', () => openCategory('flat_1bhk'));
-    document.getElementById('btnSelect2Bhk').addEventListener('click', () => openCategory('flat_2bhk'));
-    document.getElementById('btnSelect3Bhk').addEventListener('click', () => openCategory('flat_3bhk'));
-    document.getElementById('btnSelect4Bhk').addEventListener('click', () => openCategory('flat_4bhk'));
-
-    // Plot Sub-Category Cards
-    document.getElementById('btnSelectInvestment').addEventListener('click', () => openCategory('plot_investment'));
-    document.getElementById('btnSelectReady').addEventListener('click', () => openCategory('plot_ready_to_move'));
-
-    // Entry View Back Button
-    document.getElementById('backFromEntry').addEventListener('click', () => {
-      if (currentCategory && CATEGORIES[currentCategory]?.group === 'FLAT') {
-        showView(flatSubView);
-      } else if (currentCategory && CATEGORIES[currentCategory]?.group === 'PLOT') {
-        showView(plotSubView);
-      } else {
-        showView(dashboardView);
-      }
-      currentCategory = null;
-    });
-
-    // Cancel Edit Button
-    document.getElementById('cancelEditBtn').addEventListener('click', resetLeadForm);
-
-    // Search Input
-    document.getElementById('searchInput').addEventListener('input', renderLeadsTable);
-
-    // Lead Form Save / Update
-    document.getElementById('leadForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!currentCategory) return;
-
-      const list = store[currentCategory] || [];
-      const isEditing = Boolean(editingId);
-      const id = isEditing ? editingId : `lead_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-      const existing = isEditing ? list.find((x) => x.id === id) : null;
-
-      const entry = {
-        id,
-        sno: document.getElementById('fSno').value.trim() || String(list.length + 1),
-        name: document.getElementById('fName').value.trim(),
-        mobile: document.getElementById('fMobile').value.trim(),
-        profession: document.getElementById('fProfession').value.trim(),
-        date: document.getElementById('fDate').value || getLocalDateStr(0),
-        budget: document.getElementById('fBudget').value.trim(),
-        requirement: document.getElementById('fRequirement').value.trim(),
-        followUpDate: document.getElementById('fFollowUp').value || '',
-        remark: document.getElementById('fRemark').value.trim(),
-        createdAt: existing?.createdAt || Date.now(),
-        updatedAt: Date.now()
-      };
-
-      // Update local state immediately for snappy UX
-      if (isEditing) {
-        const idx = list.findIndex((x) => x.id === id);
-        if (idx !== -1) list[idx] = entry;
-      } else {
-        list.unshift(entry);
-      }
-      saveToLocalStorage();
-      refreshAllUI();
-      resetLeadForm();
-
-      // Sync to Firebase Realtime Database
-      if (rtdb) {
-        try {
-          await set(ref(rtdb, `${FIREBASE_APP_ID}/leads/${currentCategory}/${id}`), entry);
-          showToast(isEditing ? 'Entry updated & synced live' : 'Entry saved & synced live');
-        } catch (err) {
-          console.warn('Firebase write error:', err);
-          showToast('Saved locally (sync pending)');
-        }
-      } else {
-        showToast(isEditing ? 'Entry updated' : 'Entry saved');
-      }
-    });
-
-    // Delete Modal Handlers
-    document.getElementById('cancelDeleteBtn').addEventListener('click', () => {
-      pendingDelete = null;
-      document.getElementById('deleteModal').classList.add('hidden');
-    });
-
-    document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
-      if (!pendingDelete) return;
-      const { category, id } = pendingDelete;
-      store[category] = (store[category] || []).filter((item) => item.id !== id);
-      saveToLocalStorage();
-      if (editingId === id) resetLeadForm();
-      refreshAllUI();
-
-      document.getElementById('deleteModal').classList.add('hidden');
-      pendingDelete = null;
-
-      if (rtdb) {
-        try {
-          await remove(ref(rtdb, `${FIREBASE_APP_ID}/leads/${category}/${id}`));
-          showToast('Entry deleted & synced');
-        } catch (err) {
-          console.warn('Firebase delete error:', err);
-          showToast('Deleted locally');
-        }
-      } else {
-        showToast('Entry deleted');
-      }
-    });
-
-    // Export CSV
-    document.getElementById('exportCsvBtn').addEventListener('click', () => {
-      if (!currentCategory) return;
-      const list = store[currentCategory] || [];
-      if (list.length === 0) {
-        showToast('No entries to export', true);
-        return;
-      }
-
-      const headers = ['S.No', 'Name', 'Mobile', 'Profession', 'Date', 'Budget', 'Requirement', 'Follow Up Date', 'Remark'];
-      const csvRows = [
-        headers.join(','),
-        ...list.map((item, idx) =>
-          [
-            item.sno || idx + 1,
-            item.name || '',
-            item.mobile || '',
-            item.profession || '',
-            item.date || '',
-            item.budget || '',
-            item.requirement || '',
-            item.followUpDate || '',
-            item.remark || ''
-          ]
-            .map((field) => `"${String(field).replace(/"/g, '""')}"`)
-            .join(',')
-        )
-      ];
-
-      const blob = new Blob([csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `${currentCategory}_leads_${getLocalDateStr(0)}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('CSV exported successfully');
-    });
-
-    // Change Password Modal Handlers
-    const passwordModal = document.getElementById('passwordModal');
-    const changePasswordForm = document.getElementById('changePasswordForm');
-    const pwdChangeError = document.getElementById('pwdChangeError');
-
-    document.getElementById('openPwdModalBtn').addEventListener('click', () => {
+    // Change Password Modal
+    openPwdModalBtn.addEventListener('click', () => {
       changePasswordForm.reset();
       pwdChangeError.classList.add('hidden');
       passwordModal.classList.remove('hidden');
     });
-
-    document.getElementById('cancelPwdBtn').addEventListener('click', () => {
-      passwordModal.classList.add('hidden');
-    });
+    cancelPwdBtn.addEventListener('click', () => passwordModal.classList.add('hidden'));
 
     changePasswordForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const oldPwd = document.getElementById('oldPwdInput').value;
-      const newPwd = document.getElementById('newPwdInput').value;
-      const confirmPwd = document.getElementById('confirmPwdInput').value;
+      const currentPwd = document.getElementById('currentPassword').value;
+      const newPwd = document.getElementById('newPassword').value;
+      const confirmPwd = document.getElementById('confirmPassword').value;
+      pwdChangeError.classList.add('hidden');
 
-      if (oldPwd !== currentAdminPassword) {
+      if (currentPwd !== adminPassword) {
         pwdChangeError.textContent = 'Current password is incorrect.';
         pwdChangeError.classList.remove('hidden');
         return;
@@ -1636,33 +1197,56 @@
         return;
       }
 
-      currentAdminPassword = newPwd;
-      localStorage.setItem(AUTH_PASS_KEY, newPwd);
-
-      if (rtdb) {
-        try {
-          await set(ref(rtdb, `${FIREBASE_APP_ID}/settings/adminPassword`), newPwd);
-        } catch (err) {
-          console.warn('Password sync failed:', err);
-        }
-      }
-
+      adminPassword = newPwd;
+      savePasswordLocal(newPwd);
+      await savePasswordRemote(newPwd);
       passwordModal.classList.add('hidden');
       showToast('Password updated successfully');
     });
 
-    // ---------------- INITIALIZE APP ----------------
-    loadFromLocalStorage();
-    setSyncStatus('connecting');
-    attachFirebaseListeners();
+    // Login / Logout
+    togglePwdBtn.addEventListener('click', () => {
+      loginPassword.type = loginPassword.type === 'password' ? 'text' : 'password';
+    });
 
-    // Auto-restore session if already logged in this tab
-    if (sessionStorage.getItem('hh_logged_in') === '1') {
-      isAuthenticated = true;
+    function enterApp() {
       loginScreen.classList.add('hidden');
       appShell.classList.remove('hidden');
-      showView(dashboardView);
-      refreshAllUI();
+      loadFromLocalStorage();
+      attachFirebaseListeners();
+      showDashboard();
+    }
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const user = loginUsername.value.trim();
+      const pass = loginPassword.value;
+      if (user === ADMIN_USERNAME && pass === adminPassword) {
+        isAuthenticated = true;
+        sessionStorage.setItem('hh_auth', 'true');
+        loginError.classList.add('hidden');
+        enterApp();
+      } else {
+        loginError.textContent = 'Invalid credentials. Please try again.';
+        loginError.classList.remove('hidden');
+      }
+    });
+
+    logoutBtn.addEventListener('click', () => {
+      isAuthenticated = false;
+      sessionStorage.removeItem('hh_auth');
+      appShell.classList.add('hidden');
+      loginScreen.classList.remove('hidden');
+      loginForm.reset();
+      loginError.classList.add('hidden');
+      showToast('Logged out');
+    });
+
+    // Boot
+    if (isAuthenticated) {
+      enterApp();
+    } else {
+      loadFromLocalStorage();
     }
   </script>
 </body>
