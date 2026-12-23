@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Helping Human — Real Estate Lead Portal</title>
+  <link rel="icon" type="image/png" href="./logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -137,9 +138,13 @@
     <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-emerald-100 overflow-hidden view-enter">
       <!-- Brand Header -->
       <div class="premium-banner px-6 py-7 text-center text-white">
-        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/15 border border-white/25 mb-3 shadow-inner">
-          <svg class="w-8 h-8 text-emerald-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V20a1 1 0 001 1h4.5v-5.5h3V21H18a1 1 0 001-1V9.5"/>
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white/95 border border-white/40 mb-3 shadow-lg overflow-hidden p-1.5">
+          <img src="./logo.png" alt="Helping Human Logo" class="w-full h-full object-contain"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 64 64" role="img" aria-label="Helping Human Logo" class="hidden">
+            <path d="M10 30L32 12L54 30" fill="none" stroke="#10b981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M17 28V50H27V37H37V50H47V28" fill="none" stroke="#065f46" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+            <rect x="29.5" y="21" width="5" height="5" rx="1" fill="#10b981" />
           </svg>
         </div>
         <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">HELPING HUMAN</h1>
@@ -191,9 +196,13 @@
       <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2.5">
         <!-- Brand / Home Button -->
         <button id="headerHomeBtn" type="button" class="flex items-center gap-2.5 text-left group shrink-0">
-          <div class="w-9 h-9 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center group-hover:bg-white/25 transition shrink-0">
-            <svg class="w-5 h-5 text-emerald-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V20a1 1 0 001 1h4.5v-5.5h3V21H18a1 1 0 001-1V9.5"/>
+          <div class="w-10 h-10 rounded-xl bg-white/95 border border-white/40 flex items-center justify-center group-hover:bg-white transition shrink-0 shadow-sm overflow-hidden p-1">
+            <img src="./logo.png" alt="Helping Human Logo" class="w-full h-full object-contain"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 64 64" role="img" aria-label="Helping Human Logo" class="hidden">
+              <path d="M10 30L32 12L54 30" fill="none" stroke="#10b981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M17 28V50H27V37H37V50H47V28" fill="none" stroke="#065f46" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="29.5" y="21" width="5" height="5" rx="1" fill="#10b981" />
             </svg>
           </div>
           <div class="leading-tight">
@@ -336,11 +345,13 @@
           </div>
 
           <div class="overflow-x-auto table-scroll">
-            <table class="w-full text-left border-collapse min-w-[680px]">
+            <table class="w-full text-left border-collapse min-w-[900px]">
               <thead class="bg-slate-50 text-slate-500 text-[11px] uppercase tracking-wider font-semibold">
                 <tr>
                   <th class="px-5 py-3.5">Category</th>
                   <th class="px-5 py-3.5">Client Name</th>
+                  <th class="px-5 py-3.5">Profession</th>
+                  <th class="px-5 py-3.5">Requirement</th>
                   <th class="px-5 py-3.5">Mobile</th>
                   <th class="px-5 py-3.5">Budget</th>
                   <th class="px-5 py-3.5">Follow-Up</th>
@@ -456,20 +467,20 @@
           <button id="exportCsvBtn" type="button"
             class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs sm:text-sm shadow-sm transition">
             Export CSV
-          </button>
-        </div>
-
-        <!-- Add / Edit Lead Form -->
-        <form id="leadForm" class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 id="formHeading" class="text-sm font-extrabold uppercase tracking-wider text-emerald-800">Add New Lead</h3>
-            <button id="cancelEditBtn" type="button" class="hidden text-xs font-semibold text-rose-600 hover:underline">Cancel Edit</button>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div>
               <label for="leadName" class="block text-xs font-semibold text-slate-600 mb-1">Client Name *</label>
               <input id="leadName" type="text" required placeholder="e.g. Rahul Sharma"
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white" />
+            </div>
+            <div>
+              <label for="leadProfession" class="block text-xs font-semibold text-slate-600 mb-1">Profession</label>
+              <input id="leadProfession" type="text" placeholder="e.g. Business, Govt Job, Doctor"
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white" />
+            </div>
+            <div>
+              <label for="leadRequirement" class="block text-xs font-semibold text-slate-600 mb-1">Requirement</label>
+              <input id="leadRequirement" type="text" placeholder="e.g. Corner Plot, East Facing"
                 class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white" />
             </div>
             <div>
@@ -510,16 +521,18 @@
         <!-- Search & Leads Table -->
         <section class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="p-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <input id="searchLeadsInput" type="search" placeholder="Search by name, mobile, budget, or remark..."
+            <input id="searchLeadsInput" type="search" placeholder="Search by name, profession, requirement, mobile..."
               class="w-full sm:max-w-sm rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white" />
             <span id="tableCountBadge" class="text-xs font-bold text-slate-500">0 Entries</span>
           </div>
 
           <div class="overflow-x-auto table-scroll">
-            <table class="w-full text-left border-collapse min-w-[680px]">
+            <table class="w-full text-left border-collapse min-w-[920px]">
               <thead class="bg-slate-50 text-slate-500 text-[11px] uppercase tracking-wider font-semibold">
                 <tr>
                   <th class="px-5 py-3.5">Client Name</th>
+                  <th class="px-5 py-3.5">Profession</th>
+                  <th class="px-5 py-3.5">Requirement</th>
                   <th class="px-5 py-3.5">Mobile</th>
                   <th class="px-5 py-3.5">Budget</th>
                   <th class="px-5 py-3.5">Entry Date</th>
@@ -862,6 +875,8 @@
               <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-100">${escapeHtml(item.categoryLabel)}</span>
             </td>
             <td class="px-5 py-3.5 font-semibold text-slate-900">${escapeHtml(item.name)}</td>
+            <td class="px-5 py-3.5 text-slate-700">${escapeHtml(item.profession || '-')}</td>
+            <td class="px-5 py-3.5 text-slate-700 max-w-xs truncate">${escapeHtml(item.requirement || '-')}</td>
             <td class="px-5 py-3.5 whitespace-nowrap">
               <a href="tel:${escapeHtml(item.mobile)}" class="inline-flex items-center px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 font-semibold text-xs">${escapeHtml(item.mobile)}</a>
             </td>
@@ -894,7 +909,7 @@
       const query = (searchLeadsInput.value || '').trim().toLowerCase();
       const rows = (store[activeCategory] || []).filter((item) => {
         if (!query) return true;
-        return [item.name, item.mobile, item.budget, item.remark, item.followup]
+        return [item.name, item.profession, item.requirement, item.mobile, item.budget, item.remark, item.followup]
           .some((v) => String(v || '').toLowerCase().includes(query));
       });
 
@@ -911,6 +926,8 @@
         .map((item) => `
           <tr class="hover:bg-emerald-50/40 transition-colors">
             <td class="px-5 py-3.5 font-semibold text-slate-900">${escapeHtml(item.name)}</td>
+            <td class="px-5 py-3.5 text-slate-700">${escapeHtml(item.profession || '-')}</td>
+            <td class="px-5 py-3.5 text-slate-700 max-w-xs truncate">${escapeHtml(item.requirement || '-')}</td>
             <td class="px-5 py-3.5 whitespace-nowrap">
               <a href="tel:${escapeHtml(item.mobile)}" class="inline-flex items-center px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 font-semibold text-xs">${escapeHtml(item.mobile)}</a>
             </td>
@@ -1004,6 +1021,8 @@
     function startEdit(item) {
       editingLeadId = item.id;
       document.getElementById('leadName').value = item.name || '';
+      document.getElementById('leadProfession').value = item.profession || '';
+      document.getElementById('leadRequirement').value = item.requirement || '';
       document.getElementById('leadMobile').value = item.mobile || '';
       document.getElementById('leadBudget').value = item.budget || '';
       document.getElementById('leadDate').value = item.date || getDateOffset(0);
@@ -1021,6 +1040,8 @@
 
       const payload = {
         name: document.getElementById('leadName').value.trim(),
+        profession: document.getElementById('leadProfession').value.trim(),
+        requirement: document.getElementById('leadRequirement').value.trim(),
         mobile: document.getElementById('leadMobile').value.trim(),
         budget: document.getElementById('leadBudget').value.trim(),
         date: document.getElementById('leadDate').value || getDateOffset(0),
@@ -1070,12 +1091,12 @@
 
     // CSV Export Helpers
     function exportLeadsToCsv(rows, filename) {
-      const headers = ['Category', 'Name', 'Mobile', 'Budget', 'Date', 'FollowUp', 'Remark'];
+      const headers = ['Category', 'Name', 'Profession', 'Requirement', 'Mobile', 'Budget', 'Date', 'FollowUp', 'Remark'];
       const escapeCsv = (val) => `"${String(val || '').replace(/"/g, '""')}"`;
       const lines = [
         headers.map(escapeCsv).join(','),
         ...rows.map((r) =>
-          [r.categoryLabel || r.category || '', r.name, r.mobile, r.budget, r.date, r.followup, r.remark]
+          [r.categoryLabel || r.category || '', r.name, r.profession, r.requirement, r.mobile, r.budget, r.date, r.followup, r.remark]
             .map(escapeCsv)
             .join(',')
         )
