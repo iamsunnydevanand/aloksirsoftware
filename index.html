@@ -173,9 +173,11 @@
         <div class="bg-white rounded-[28px] shadow-[0_18px_45px_-18px_rgba(6,78,59,0.22)] border border-emerald-100/80 overflow-hidden">
           <!-- Exact Helping Human Logo Header -->
           <div class="px-5 sm:px-7 pt-8 pb-7 border-b border-slate-100 flex items-center justify-center gap-3.5 sm:gap-4 bg-white">
-            <!-- Exact Circular Helping Human Emblem SVG -->
+            <!-- Exact Circular Helping Human Emblem (tries ./logo.png, falls back to inline SVG) -->
             <div class="w-[74px] h-[74px] sm:w-[82px] sm:h-[82px] shrink-0">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" class="w-full h-full drop-shadow-sm" role="img" aria-label="Helping Human Logo">
+              <img src="./logo.png" alt="Helping Human Logo" class="w-full h-full object-contain drop-shadow-sm"
+                onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" class="hidden w-full h-full drop-shadow-sm" role="img" aria-label="Helping Human Logo">
                 <defs>
                   <linearGradient id="hhArmGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                     <stop offset="0%" stop-color="#16a34a" />
@@ -280,8 +282,10 @@
       <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2.5">
         <!-- Brand / Home Button -->
         <button id="headerHomeBtn" type="button" class="flex items-center gap-2.5 text-left group shrink-0">
-          <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center transition shrink-0 shadow-sm p-0.5">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" class="w-full h-full" role="img" aria-label="Helping Human Logo">
+          <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center transition shrink-0 shadow-sm p-0.5 overflow-hidden">
+            <img src="./logo.png" alt="Helping Human Logo" class="w-full h-full object-contain"
+              onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" class="hidden w-full h-full" role="img" aria-label="Helping Human Logo">
               <circle cx="60" cy="60" r="54" fill="#ffffff" stroke="#eab308" stroke-width="6.5" />
               <path d="M 60 11 A 49 49 0 0 0 60 109" fill="none" stroke="#16a34a" stroke-width="3.5" />
               <path d="M 60 11 A 49 49 0 0 1 60 109" fill="none" stroke="#0b4f9e" stroke-width="3.5" />
@@ -412,14 +416,10 @@
           <div class="p-4 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
               <h3 class="text-lg font-extrabold text-slate-900">Follow-Ups & Leads Overview</h3>
-              <p class="text-xs text-slate-500 mt-0.5">Switch between all leads, today's calls, and tomorrow's schedule</p>
+              <p class="text-xs text-slate-500 mt-0.5">Switch between today's calls, tomorrow's schedule, and all leads</p>
             </div>
-            <!-- Show All Leads placed to the LEFT of Today -->
+            <!-- Exact Order: 1. Today, 2. Tomorrow, 3. Show All Leads -->
             <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-2xl w-fit flex-wrap">
-              <button id="btnShowAllLeads" type="button"
-                class="px-3.5 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap">
-                Show All Leads <span id="allCountBadge" class="ml-1 px-1.5 py-0.5 rounded-full bg-white/30 text-[10px]">0</span>
-              </button>
               <button id="btnTodayFollowUps" type="button"
                 class="px-3.5 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap">
                 Today <span id="todayCountBadge" class="ml-1 px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px]">0</span>
@@ -427,6 +427,10 @@
               <button id="btnTomorrowFollowUps" type="button"
                 class="px-3.5 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap">
                 Tomorrow <span id="tomorrowCountBadge" class="ml-1 px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px]">0</span>
+              </button>
+              <button id="btnShowAllLeads" type="button"
+                class="px-3.5 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap">
+                Show All Leads <span id="allCountBadge" class="ml-1 px-1.5 py-0.5 rounded-full bg-white/30 text-[10px]">0</span>
               </button>
             </div>
           </div>
@@ -636,17 +640,18 @@
           </div>
 
           <div class="overflow-x-auto table-scroll">
-            <table class="w-full text-left border-collapse min-w-[1040px]">
+            <table class="w-full text-left border-collapse min-w-[1100px]">
               <thead class="bg-slate-50 text-slate-500 text-[11px] uppercase tracking-wider font-semibold">
                 <tr>
-                  <th class="px-5 py-3.5">Lead Type</th>
-                  <th class="px-5 py-3.5">Client Name</th>
+                  <th class="px-4 py-3.5">S.No</th>
+                  <th class="px-5 py-3.5">Name</th>
+                  <th class="px-5 py-3.5">Mobile Number</th>
                   <th class="px-5 py-3.5">Profession</th>
-                  <th class="px-5 py-3.5">Requirement</th>
-                  <th class="px-5 py-3.5">Mobile</th>
+                  <th class="px-5 py-3.5">Date</th>
                   <th class="px-5 py-3.5">Budget</th>
-                  <th class="px-5 py-3.5">Entry Date</th>
-                  <th class="px-5 py-3.5">Follow-Up</th>
+                  <th class="px-5 py-3.5">Requirement</th>
+                  <th class="px-5 py-3.5">Lead Type</th>
+                  <th class="px-5 py-3.5">Follow Up Date</th>
                   <th class="px-5 py-3.5">Remark</th>
                   <th class="px-5 py-3.5 text-right">Actions</th>
                 </tr>
@@ -714,8 +719,7 @@
     const FIREBASE_DB_URL = 'https://aloksir-default-rtdb.asia-southeast1.firebasedatabase.app/';
     const STORAGE_KEY = 'hh_leads_backup_v1';
     const PWD_KEY = 'hh_admin_pwd_v1';
-    const ADMIN_USERNAME = 'admin';
-    const DEFAULT_ADMIN_PASSWORD = 'admin';
+    const DEFAULT_ADMIN_PASSWORD = 'admin123';
 
     const CATEGORIES = {
       flat_1bhk: { label: '1 BHK Flat', group: 'flat' },
@@ -744,7 +748,7 @@
     let activeCategory = null;
     let editingLeadId = null;
     let pendingDelete = null;
-    let followUpFilter = 'all';
+    let followUpFilter = 'today';
 
     // DOM References
     const loginScreen = document.getElementById('loginScreen');
@@ -807,6 +811,16 @@
 
     const toast = document.getElementById('toast');
     let toastTimer = null;
+
+    function showToast(message) {
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2600);
+    }
 
     // Helper Functions
     function escapeHtml(value) {
@@ -1045,17 +1059,18 @@
 
       leadsEmpty.classList.add('hidden');
       leadsTableBody.innerHTML = rows
-        .map((item) => `
+        .map((item, index) => `
           <tr class="hover:bg-emerald-50/40 transition-colors">
-            <td class="px-5 py-3.5 whitespace-nowrap">${getPriorityBadge(item.priority)}</td>
+            <td class="px-4 py-3.5 font-bold text-slate-500 whitespace-nowrap">${index + 1}</td>
             <td class="px-5 py-3.5 font-semibold text-slate-900">${escapeHtml(item.name)}</td>
-            <td class="px-5 py-3.5 text-slate-700">${escapeHtml(item.profession || '-')}</td>
-            <td class="px-5 py-3.5 text-slate-700 max-w-xs truncate">${escapeHtml(item.requirement || '-')}</td>
             <td class="px-5 py-3.5 whitespace-nowrap">
               <a href="tel:${escapeHtml(item.mobile)}" class="inline-flex items-center px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 font-semibold text-xs">${escapeHtml(item.mobile)}</a>
             </td>
-            <td class="px-5 py-3.5 text-slate-700">${escapeHtml(item.budget || '-')}</td>
+            <td class="px-5 py-3.5 text-slate-700">${escapeHtml(item.profession || '-')}</td>
             <td class="px-5 py-3.5 whitespace-nowrap text-slate-600">${escapeHtml(item.date || '-')}</td>
+            <td class="px-5 py-3.5 text-slate-700">${escapeHtml(item.budget || '-')}</td>
+            <td class="px-5 py-3.5 text-slate-700 max-w-xs truncate">${escapeHtml(item.requirement || '-')}</td>
+            <td class="px-5 py-3.5 whitespace-nowrap">${getPriorityBadge(item.priority)}</td>
             <td class="px-5 py-3.5 whitespace-nowrap text-slate-700 font-medium">${escapeHtml(item.followup || '-')}</td>
             <td class="px-5 py-3.5 text-slate-600 max-w-xs truncate">${escapeHtml(item.remark || '-')}</td>
             <td class="px-5 py-3.5 text-right whitespace-nowrap space-x-1.5">
@@ -1374,7 +1389,7 @@
       e.preventDefault();
       const user = loginUsername.value.trim();
       const pass = loginPassword.value;
-      if (user === ADMIN_USERNAME && pass === adminPassword) {
+      if (user.length > 0 && pass === adminPassword) {
         isAuthenticated = true;
         sessionStorage.setItem('hh_auth', 'true');
         loginError.classList.add('hidden');
